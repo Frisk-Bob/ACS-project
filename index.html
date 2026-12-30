@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#ffffff">
-<title>ACS · 智能排课系统</title>
+<title>ACS · 教师智能排课系统</title>
 <style type="text/css">
 /* =========================================================
    设计变量：白色为主，暖中性色 + 森林绿 + 少量陶土色
@@ -557,114 +557,6 @@ input:focus-visible {
 .error:empty { display: none; }
 
 /* =========================================================
-   选修课选择
-   ========================================================= */
-.selector-wrap {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  gap: 10px;
-}
-
-.course-item {
-  position: relative;
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  padding: 14px 16px;
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  background: #fff;
-  cursor: pointer;
-  transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease, background .18s ease;
-}
-
-.course-item:hover {
-  transform: translateY(-2px);
-  border-color: #c6d8cb;
-  box-shadow: 0 12px 24px -18px rgba(58, 47, 34, .35);
-}
-
-.course-item:has(input:checked) {
-  border-color: #b4cfc0;
-  background: linear-gradient(180deg, #fbfdfb, #f0f6f1);
-  box-shadow: inset 3px 0 0 var(--brand);
-}
-
-.course-item input {
-  flex: none;
-  width: 17px;
-  height: 17px;
-  margin: 4px 0 0;
-  accent-color: var(--brand);
-  cursor: pointer;
-}
-
-.course-item > span {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-}
-
-.course-name {
-  color: var(--ink);
-  font-size: 15px;
-  font-weight: 600;
-  line-height: 1.5;
-}
-
-.course-meta {
-  color: var(--muted);
-  font-size: 12.5px;
-  line-height: 1.65;
-}
-
-#selectError:empty { display: none; }
-
-details.bixiuke {
-  margin-top: 2px;
-  overflow: hidden;
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  background: #fbfaf7;
-}
-
-details.bixiuke summary {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 12px 16px;
-  color: #4a463f;
-  font-size: 14px;
-  font-weight: 600;
-  list-style: none;
-  cursor: pointer;
-  transition: background-color .2s ease;
-}
-
-details.bixiuke summary::-webkit-details-marker { display: none; }
-
-details.bixiuke summary::after {
-  content: "▾";
-  margin-left: auto;
-  color: var(--muted);
-  font-size: 12px;
-  transition: transform .2s ease;
-}
-
-details.bixiuke[open] summary::after { transform: rotate(180deg); }
-details.bixiuke summary:hover { background: #f4f1ea; }
-
-#bixiuke {
-  margin: 0;
-  padding: 2px 20px 16px 38px;
-  color: var(--ink-soft);
-  font-size: 13.5px;
-  line-height: 1.8;
-}
-
-#bixiuke li { margin: 5px 0; }
-
-/* =========================================================
    状态提示
    ========================================================= */
 .status {
@@ -838,14 +730,26 @@ details.bixiuke summary:hover { background: #f4f1ea; }
   box-shadow: inset 0 0 0 2px rgba(47, 93, 80, .55);
 }
 
-.sched td.excluded-mark {
-  background: #f7f5f1;
-  color: #c9c2b8;
-  font-size: 14px;
+/* 格子内显示课程名 + 周次/教师两行 */
+.cell-course {
+  color: #2b2722;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
 }
+.cell-meta {
+  margin-top: 2px;
+  color: #5c554b;
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+.cell-meta .wk { color: #2f5d50; font-weight: 700; }
 
 /* =========================================================
-   排课结果明细与图例
+   课程明细 / 课时统计表
    ========================================================= */
 .summary { overflow-x: auto; font-size: 14px; }
 .summary:empty { display: none; }
@@ -883,36 +787,73 @@ details.bixiuke summary:hover { background: #f4f1ea; }
 .summary tbody tr:hover { background: #f3f8f4; }
 .summary p { color: var(--muted); font-size: 13.5px; }
 
-.legend {
+.paike { text-align: center; }
+
+/* =========================================================
+   教师课时要求设置
+   ========================================================= */
+.teacher-req-panel {
+  margin-top: 4px;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: linear-gradient(180deg, #fbfdfb, #f7faf7);
+}
+.teacher-req-head {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px 12px;
-  color: var(--ink-soft);
-  font-size: 12.5px;
+  align-items: baseline;
+  gap: 8px 12px;
+  margin-bottom: 12px;
 }
-
-.legend:empty { display: none; }
-
-.legend-item {
-  display: inline-flex;
+.teacher-req-head strong { color: var(--brand-strong); font-size: 14.5px; }
+.teacher-req-head .hint { font-size: 12.5px; }
+.teacher-req-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 8px;
+}
+.teacher-req-item {
+  display: flex;
   align-items: center;
-  gap: 7px;
-  padding: 5px 11px;
+  gap: 8px;
+  padding: 9px 12px;
   border: 1px solid var(--line);
-  border-radius: 999px;
-  background: #fbfaf7;
-  line-height: 1.5;
+  border-radius: 11px;
+  background: #fff;
 }
-
-.swatch {
-  flex: none;
-  width: 14px;
-  height: 14px;
-  border: 1px solid rgba(31, 29, 26, .12);
-  border-radius: 5px;
+.teacher-req-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
+.teacher-req-input {
+  width: 66px;
+  padding: 5px 8px;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  color: var(--ink);
+  font-size: 14px;
+  text-align: center;
+}
+.teacher-req-unit { color: var(--muted); font-size: 12px; white-space: nowrap; }
+#teacherReqHint { margin-top: 10px; }
+#teacherReqHint:empty { display: none; }
 
-.paike { text-align: center; }
+/* =========================================================
+   教师课时统计表
+   ========================================================= */
+.teacher-stats-wrap { margin-top: 26px; scroll-margin-top: 118px; }
+.sub-title { margin: 0 0 12px; color: var(--ink); font-size: 15.5px; }
+.stats-note { margin: 0 0 10px; color: var(--muted); font-size: 13px; }
+.badge-ok { color: var(--success); font-weight: 700; }
+.badge-bad { color: var(--danger); font-weight: 700; }
+.row-lacking { background: #fdf0ed !important; }
 
 /* =========================================================
    页脚
@@ -984,7 +925,6 @@ details.bixiuke summary:hover { background: #f4f1ea; }
   .card-title p { font-size: 12.5px; }
   .file-control { width: 100%; }
   .file-name { max-width: 100%; }
-  .selector-wrap { grid-template-columns: 1fr; }
   .format-hint { padding: 14px 15px; font-size: 12.5px; }
   .btn { font-size: 14px; }
   .btn-primary { width: 100%; }
@@ -1005,6 +945,167 @@ details.bixiuke summary:hover { background: #f4f1ea; }
   .hero-orb { display: none; }
 }
 
+/* =========================================================
+   教务导入 / 预排 / 视图 / 统计 扩展
+   ========================================================= */
+.notice {
+  margin: 0 0 16px;
+  padding: 12px 16px;
+  border: 1px solid #eadfce;
+  border-left: 3px solid var(--copper);
+  border-radius: 12px;
+  background: #fdf9f2;
+  color: var(--ink-soft);
+  font-size: 13px;
+  line-height: 1.85;
+}
+.notice strong { color: var(--copper); }
+
+.btn-sm { padding: 7px 13px; font-size: 13px; }
+.btn-ghost { background: transparent; border-style: dashed; }
+.btn-ghost:hover { background: #f6faf7; }
+.toolbar-sep { width: 1px; height: 26px; background: var(--line-strong); margin: 0 4px; }
+/* 视图切换 */
+.view-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.view-tab {
+  appearance: none; cursor: pointer; padding: 9px 16px;
+  border: 1px solid var(--line-strong); border-radius: 12px;
+  background: #fff; color: var(--ink-soft); font: inherit; font-size: 14px;
+  transition: background-color .18s, color .18s, border-color .18s;
+}
+.view-tab:hover { background: #f4f8f5; border-color: #b7cec1; }
+.view-tab.active { background: var(--brand); border-color: var(--brand); color: #fff; font-weight: 600; }
+.view-panel { padding: 18px 20px; border: 1px solid var(--line); border-radius: 16px; background: #fdfdfb; }
+.view-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.search-field {
+  flex: 1 1 260px; min-width: 220px; padding: 10px 14px;
+  border: 1px solid var(--line-strong); border-radius: 11px;
+  background: #fff; font: inherit; font-size: 14px; color: var(--ink);
+}
+.search-field:focus { outline: 2px solid #b7cec1; outline-offset: 1px; }
+.chip-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; max-height: 168px; overflow-y: auto; }
+.chip {
+  display: inline-flex; align-items: center; gap: 7px; cursor: pointer;
+  padding: 7px 12px; border: 1px solid var(--line-strong); border-radius: 999px;
+  background: #fff; font-size: 13px; color: var(--ink-soft);
+}
+.chip:hover { border-color: #b7cec1; background: #f4f8f5; }
+.chip.active { background: var(--brand-light); border-color: var(--brand); color: var(--brand-strong); font-weight: 600; }
+.chip input { margin: 0; }
+.chip-id { font-size: 11.5px; color: var(--muted); }
+.chip-empty { color: var(--muted); font-size: 13px; }
+
+/* 独立课表（截图 / 打印友好） */
+.view-head {
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
+  gap: 10px; margin: 22px 0 12px; padding-bottom: 10px; border-bottom: 2px solid var(--brand);
+}
+.view-head h3 { font-size: 19px; font-weight: 700; color: var(--brand-strong); }
+.view-head .view-sub { font-size: 13px; color: var(--muted); }
+.view-sched { background: #fff; }
+.view-sched td { height: 50px; }
+.view-sched .cell-code { display: block; font-size: 11px; color: var(--muted); letter-spacing: .02em; }
+.view-sched .cell-meta { font-size: 11px; }
+.conflict-box { margin-top: 18px; }
+.conflict-list { display: grid; gap: 8px; margin-top: 10px; }
+.conflict-item {
+  padding: 10px 14px; border: 1px solid #f0d3ce; border-radius: 11px;
+  background: #fdf2f0; color: #8c3222; font-size: 13px; line-height: 1.7;
+}
+.conflict-item.ok { border-color: #cfe6d7; background: #f2f9f4; color: var(--success); }
+
+/* 手动录入课程 */
+.form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-top: 14px; }
+.form-field { display: flex; flex-direction: column; gap: 5px; }
+.form-field label { font-size: 12.5px; font-weight: 600; color: var(--ink-soft); }
+.form-input {
+  padding: 9px 12px; border: 1px solid var(--line-strong); border-radius: 10px;
+  background: #fff; font: inherit; font-size: 14px; color: var(--ink);
+}
+.form-input:focus { outline: 2px solid #b7cec1; outline-offset: 1px; }
+.form-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; align-items: center; }
+.course-table-mini { margin-top: 14px; max-height: 240px; overflow: auto; }
+.new-tag { color: var(--copper); font-weight: 700; white-space: nowrap; }
+
+/* =========================================================
+   分周查看、同格多课程与新版手动录入
+   ========================================================= */
+.status { white-space: pre-line; }
+.week-select { width: auto; min-width: 118px; padding: 8px 12px; }
+.form-field-wide { grid-column: 1 / -1; }
+textarea.form-input { resize: vertical; min-height: 66px; line-height: 1.65; }
+.course-table-mini { max-height: 360px; }
+.summary table.course-list-table { width: 1038px; min-width: 1038px; table-layout: fixed; }
+.course-list-table th { white-space: nowrap; }
+.course-list-table td.schedule-column { min-width: 320px; white-space: pre-line; line-height: 1.7; }
+.course-list-table td.admin-class-column { min-width: 260px; white-space: normal; line-height: 1.7; overflow-wrap: anywhere; }
+.summary td.pre-line { white-space: pre-line; line-height: 1.65; }
+
+/* 课表格内可同时堆叠多门课程，每门课程显示完整四项信息 */
+.sched td.locked.filled,
+.sched td.filled {
+  height: auto;
+  padding: 6px 5px;
+  vertical-align: top;
+  text-align: left;
+  background: #fff;
+}
+.sched td.locked.filled { cursor: not-allowed; }
+.course-stack { display: flex; flex-direction: column; align-items: stretch; gap: 6px; }
+.course-block {
+  padding: 7px 8px;
+  border: 1px solid rgba(47, 93, 80, .16);
+  border-radius: 9px;
+  text-align: left;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45);
+}
+.course-block .cell-code {
+  display: inline-block;
+  margin: 0 0 2px;
+  padding: 1px 6px;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, .62);
+  color: #4c4740;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .02em;
+  line-height: 1.5;
+}
+.course-block .cell-course {
+  color: #1f1d1a;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.course-block .cell-line {
+  margin-top: 3px;
+  color: #3f3b35;
+  font-size: 10.5px;
+  font-weight: 500;
+  line-height: 1.5;
+  text-align: left;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.course-block .field-label { color: #655e55; font-weight: 600; }
+.course-block .cell-datetime {
+  margin-top: 4px;
+  padding-top: 4px;
+  border-top: 1px dashed rgba(47, 93, 80, .22);
+}
+
+/* 打印：只输出课表视图，便于截图 / 另存 PDF 发给老师 */
+@media print {
+  .nav, .hero, .page-footer, .card:not(#viewCard), .view-tabs, .view-panel,
+  .card-head, .toolbar, .conflict-box, .teacher-stats-wrap, #status, .btn { display: none !important; }
+  body { background: #fff; }
+  .page { max-width: none; padding: 0; }
+  #viewCard { border: 0; box-shadow: none; margin: 0; padding: 0; }
+  .view-head { margin-top: 0; }
+  .view-sched td { height: 42px; }
+}
+
 </style>
 </head>
 <body>
@@ -1014,10 +1115,10 @@ details.bixiuke summary:hover { background: #f4f1ea; }
       <span>智能排课</span>
     </a>
     <div class="nav-links">
-      <a href="#intro">导入课程数据</a>
-      <a href="#usage">选择选修课</a>
-      <a href="#result">设置个性化需求</a>
-      <a href="#resultCard">排课结果</a>
+      <a href="#intro">导入数据</a>
+      <a href="#usage">课程录入</a>
+      <a href="#result">避开时段</a>
+      <a href="#teacherStats">课时统计</a>
     </div>
   </nav>
 
@@ -1028,13 +1129,15 @@ details.bixiuke summary:hover { background: #f4f1ea; }
         <span class="hero-orb-ring"></span>
       </div>
       <div class="hero-inner">
-        <span class="hero-badge"><span class="dot"></span>ACS · Automatic Course Scheduler</span>
-        <h1>智能排课系统</h1>
-        <p class="hero-sub">依据预设课程与你的个性化需求，自动生成一张无时间冲突的课程表</p>
+        <span class="hero-badge"><span class="dot"></span>ACS · Automatic Course Scheduler for Teachers</span>
+        <h1>教师智能排课系统</h1>
+        <p class="hero-sub">依据教务教学任务中的课程、教师、教学班与日期时间地点信息，生成支持分周查看、多课程同格展示的可视化课表</p>
         <div class="hero-chips">
-          <span>冲突实时检测</span>
-          <span>一键自动排课</span>
-          <span>可视化课表</span>
+          <span>教务表头直接导入</span>
+          <span>教师独立课表</span>
+          <span>分周课表查看</span>
+          <span>多课程同格展示</span>
+          <span>课时工作量统计</span>
         </div>
       </div>
     </header>
@@ -1043,15 +1146,24 @@ details.bixiuke summary:hover { background: #f4f1ea; }
       <div class="card-head">
         <span class="step">1</span>
         <div class="card-title">
-          <h2>导入课程数据</h2>
-          <p>上传你所在院系的 CSV 课程表</p>
+          <h2>导入教务教学任务</h2>
+          <p>直接复用教务系统导出表头，支持 .xls / .xlsx / CSV</p>
         </div>
       </div>
       <div class="card-body">
-        <p>请将你所在院系的课程数据（Excel表格）导出为CSV文件，并点击下方按钮上传。若你不清楚如何导出，请联系你的院系教务处。</p>
+        <div class="notice">
+          <strong>数据边界说明：</strong>受权限限制，系统无法抓取网页版培养方案，相关表格由老师提供并导入。本系统<strong>仅处理导入的文件数据</strong>，不访问任何外部数据源，也不会上传文件到服务器。
+        </div>
+        <p>选择导入类型后上传文件。以<strong>课程编号</strong>（教务导出表头为「课程代码」）作为课程唯一标识；其余字段按教务教学任务表的表头名称识别，列名顺序不限。</p>
         <div class="toolbar">
+          <label class="hint" for="importMode">导入类型</label>
+          <select id="importMode" class="form-input" style="width:auto;padding:9px 12px;">
+            <option value="current">教务教学任务（本学期）</option>
+            <option value="history">历史参考教学任务（去年）</option>
+          </select>
+          <div class="toolbar-sep"></div>
           <div class="file-control">
-            <input type="file" id="fileInput" class="file-input" accept=".csv">
+            <input type="file" id="fileInput" class="file-input" accept=".csv,.xlsx,.xls,.txt">
             <label for="fileInput" class="btn file-label">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M12 15V3"/><path d="m7 8 5-5 5 5"/><path d="M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/>
@@ -1060,20 +1172,17 @@ details.bixiuke summary:hover { background: #f4f1ea; }
             </label>
             <span id="fileName" class="file-name">未选择任何文件</span>
           </div>
-          <button type="button" id="exampleBtn" class="btn">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3Z"/>
-              <path d="M18 16l.9 2.4L21 19l-2.1.6L18 22l-.9-2.4L15 19l2.1-.6L18 16Z"/>
-            </svg>
-            载入示例数据
-          </button>
         </div>
         <div class="format-hint">
-          CSV 格式说明：第一行为表头，列名可用 <code>课程名</code>、<code>类型</code>（必修/选修）、<code>时段</code>、<code>学分</code>、<code>教师</code>（后三列可省略；无表头时按此顺序读取）。<br>
-          时段写法：<code>周一1-2</code> 表示周一第 1~2 节；<code>及</code> 表示两个时段都被占用；<code>或</code> 表示系统从多个候选时段中自动挑一个不冲突的。<br>
-          示例行：<code>高等数学,必修,周一1-2及周三3-4,5,王老师</code>　/　<code>大学英语,必修,周二1-2或周四3-4,2,赵老师</code>
+          <strong>识别字段（按教务教学任务表表头识别）：</strong><br>
+          <code>课程代码</code>（即<strong>课程编号</strong>，唯一标识）、<code>课程名称</code>、<code>授课教师</code>、<code>教师工号</code>、<code>教学班代码</code>、<code>教学班名称</code>、<code>日期时间地点人员</code>、<code>培养类型</code>、<code>是否必修</code>、<code>课程性质</code>、<code>课程类别</code>、<code>开课部门</code>、<code>授课校区</code>、<code>建议排课周次</code>、<code>总学时</code>、<code>周数</code>、<code>周学时</code>、<code>理论学时</code>、<code>实践学时</code>、<code>已排学时</code>、<code>上课年级</code>、<code>上课专业</code>、<code>上课行政班</code>等教务导出列；未识别的列自动忽略。<br>
+          <strong>核心排课字段：</strong><code>课程代码 / 课程名称 / 授课教师 / 教学班名称 / 日期时间地点人员 / 培养类型</code>；<code>教师工号</code>、<code>教学班代码</code>、<code>周学时</code>、<code>总学时</code>等字段随表读取并用于核对与导出。<br>
+          <strong>日期时间地点人员写法：</strong><code>1~16周 星期四 7~8节 松江校区 1146-1147 张三</code>。周次支持 <code>1~16周</code>、<code>1-16周</code>、<code>1~8周</code>、<code>单周</code>、<code>双周</code>；节次支持 <code>7~8节</code>、<code>7-8节</code>、<code>第7-8节</code>；同一单元格有多段安排时可用换行或分号分隔。<br>
+          <strong>多课程与冲突规则：</strong>不同课程编号可在同一周同一时间段同时排课，课表会显示该时间段全部课程（课程名称、授课教师、教学班名称、日期时间地点人员）；若同一教师在同一周同一时间段需要讲授两门及以上课程，系统将提示冲突并拒绝生成课表。<br>
+          示例（节选）：<code>BUEN1001｜英语口语Ⅱ｜张三｜2025级商务英语+教育技术学｜1~16周 星期四 7~8节 松江校区 1146-1147 张三｜主修</code>
         </div>
         <div id="uploadError" class="error"></div>
+        <div id="importInfo" class="hint"></div>
       </div>
     </section>
 
@@ -1081,17 +1190,42 @@ details.bixiuke summary:hover { background: #f4f1ea; }
       <div class="card-head">
         <span class="step">2</span>
         <div class="card-title">
-          <h2>选择选修课</h2>
-          <p>勾选计划修读的选修课程</p>
+          <h2>课程与课时设置</h2>
+          <p>导入教务教学任务，手动补充新增课程，并设置内部参考值</p>
         </div>
       </div>
       <div class="card-body">
-        <div id="selectorWrap" class="selector-wrap"></div>
-        <div id="selectError" class="hint"></div>
-        <details class="bixiuke">
-          <summary>查看必修课</summary>
-          <ul id="bixiuke"></ul>
-        </details>
+        <div class="teacher-req-panel">
+          <div class="teacher-req-head">
+            <strong>最低课时参考值（仅内部核对）</strong>
+            <span class="hint">可手动录入，如师资博士后 4 课时；不强制校验、不对外展示给老师</span>
+          </div>
+          <div id="teacherReqList" class="teacher-req-list"></div>
+          <div id="teacherReqHint" class="hint"></div>
+        </div>
+
+        <div class="teacher-req-panel" style="margin-top:16px;">
+          <div class="teacher-req-head">
+            <strong>手动补充录入新增课程</strong>
+            <span class="hint">导入教务教学任务后，可在此补录新增课程；以下六项均为必填</span>
+          </div>
+          <div class="form-grid">
+            <div class="form-field"><label for="fCode">课程代码 *</label><input class="form-input" id="fCode" placeholder="如 BUEN1001"></div>
+            <div class="form-field"><label for="fName">课程名称 *</label><input class="form-input" id="fName" placeholder="如 英语口语Ⅱ"></div>
+            <div class="form-field"><label for="fTeacher">授课教师 *</label><input class="form-input" id="fTeacher" placeholder="如 张三"></div>
+            <div class="form-field"><label for="fTeachingClass">教学班名称 *</label><input class="form-input" id="fTeachingClass" placeholder="如 2025级商务英语+教育技术学"></div>
+            <div class="form-field"><label for="fCultivationType">培养类型 *</label><input class="form-input" id="fCultivationType" list="cultivationTypeOptions" placeholder="如 主修"></div>
+            <div class="form-field form-field-wide"><label for="fDateTimePlace">日期时间地点人员 *</label><textarea class="form-input" id="fDateTimePlace" rows="2" placeholder="如 1~16周 星期四 7~8节 松江校区 1146-1147 张三"></textarea></div>
+            <datalist id="cultivationTypeOptions"><option value="主修"></option><option value="辅修"></option><option value="第二学位"></option></datalist>
+          </div>
+          <div class="form-actions">
+            <button type="button" id="addCourseBtn" class="btn btn-primary btn-sm">添加课程</button>
+            <button type="button" id="clearManualBtn" class="btn btn-sm">清除手动录入</button>
+            <button type="button" id="clearHistoryBtn" class="btn btn-sm btn-ghost">清除历史参考数据</button>
+            <span id="formError" class="error"></span>
+          </div>
+          <div id="courseList" class="course-table-mini"></div>
+        </div>
       </div>
     </section>
 
@@ -1099,23 +1233,25 @@ details.bixiuke summary:hover { background: #f4f1ea; }
       <div class="card-head">
         <span class="step">3</span>
         <div class="card-title">
-          <h2>设置个性化需求</h2>
-          <p>点选不想排课的时段，系统会自动避开</p>
+          <h2>调整预排限制</h2>
+          <p>选择周次查看当周已排课程，并可标记需避开的空白时段</p>
         </div>
       </div>
       <div class="card-body">
-        <p class="hint">带颜色的格子为时段确定的必修课，不可打叉；点击空白时段方框可添加 / 取消红色大叉（该时段所有课程都不得占用）；点击表头“周X”可整日不排课、点击左侧“第X节”可让该节整周都不排课，以上操作都会自动跳过已锁定的必修课格子。注：时段确定的必修课已经呈现在本预览课程表上，而可选时段的必修课将由系统自动安排。</p>
+        <p class="hint">请选择要查看的周次：表格按所选周次显示当周全部已排课程，同一时间段的多门课程会在同一格内全部列出，内容包含课程名称、授课教师、教学班名称和日期时间地点人员。依据“日期时间地点人员”排定的课程格不可打叉；空白时段可点击添加 / 取消红色大叉，点击表头“周X”可整日避开，点击左侧“第X节”可整节避开。若同一教师在同一周同一时间段被安排了多门课程，生成课表时会提示冲突并拒绝生成。</p>
         <div class="toolbar">
-          <button type="button" data-quick="early" class="btn">不选早八（第1~2节）</button>
-          <button type="button" data-quick="late" class="btn">不选晚八（第11~12节）</button>
-          <button type="button" data-quick="clear" class="btn">清空全部限制</button>
+          <label class="hint" for="adjustWeek">显示周次</label>
+          <select id="adjustWeek" class="form-input week-select" aria-label="调整预排限制显示周次"></select>
+          <span id="adjustWeekInfo" class="hint"></span>
+          <div class="toolbar-sep"></div>
+          <button type="button" id="clearExclusionsBtn" class="btn">清空全部限制</button>
         </div>
         <div class="kebiao">
           <table class="sched" id="exclusionGrid"></table>
         </div>
         <div class="paike">
           <button type="button" id="scheduleBtn" class="btn btn-primary">
-            开始排课
+            生成预排课表
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M5 12h14"/><path d="m13 6 6 6-6 6"/>
             </svg>
@@ -1124,26 +1260,54 @@ details.bixiuke summary:hover { background: #f4f1ea; }
       </div>
     </section>
 
-    <section class="card" id="resultCard">
+    <section class="card" id="viewCard">
       <div class="card-head">
         <span class="step">4</span>
         <div class="card-title">
-          <h2>排课结果</h2>
-          <p>查看自动生成的课表与安排明细</p>
+          <h2>课表可视化查看</h2>
+          <p>教师独立课表 · 上课行政班课表 · 分周查看 · 多课程同格显示 · 教师冲突识别</p>
         </div>
       </div>
       <div class="card-body">
         <div id="status" class="status"></div>
-        <div class="kebiao">
-          <table class="sched" id="resultGrid"></table>
+        <div class="toolbar">
+          <label class="hint" for="viewWeek">显示周次</label>
+          <select id="viewWeek" class="form-input week-select" aria-label="课表可视化查看显示周次"></select>
+          <span id="viewWeekInfo" class="hint"></span>
+          <div class="toolbar-sep"></div>
+          <button type="button" id="exportBtn" class="btn btn-sm">导出基础表格（CSV）</button>
+          <span class="hint">导出基础表格后，可借助外部大模型工具完成格式转换；系统不做多种定制格式导出。</span>
         </div>
-        <div id="summary" class="summary"></div>
-        <div id="legend" class="legend"></div>
+        <div class="view-tabs" id="viewTabs">
+          <button type="button" class="view-tab active" data-view="teacher">教师课表</button>
+          <button type="button" class="view-tab" data-view="class">上课行政班 / 学生课表</button>
+          <button type="button" class="view-tab" data-view="all">全部课程</button>
+        </div>
+        <div class="view-panel">
+          <div class="view-row">
+            <input type="search" id="viewSearch" class="search-field" placeholder="搜索教师姓名 / 工号，或上课行政班名称" autocomplete="off">
+            <button type="button" id="viewSelectAll" class="btn btn-sm">全部勾选（展示全部课程）</button>
+            <button type="button" id="viewClear" class="btn btn-sm btn-ghost">重置筛选</button>
+            <button type="button" id="printViewBtn" class="btn btn-sm">打印 / 存为 PDF</button>
+          </div>
+          <div id="viewChips" class="chip-list"></div>
+        </div>
+        <div id="viewHead" class="view-head"></div>
+        <div class="kebiao">
+          <table class="sched view-sched" id="viewGrid"></table>
+        </div>
+        <div id="viewSummary" class="summary"></div>
+        <div id="conflictBox" class="conflict-box"></div>
+        <div class="teacher-stats-wrap" id="teacherStats">
+          <h3 class="sub-title">教师课时工作量统计</h3>
+          <div id="teacherStatsHint" class="hint" style="margin-bottom:10px;">按每位教师每周实际授课节次统计；参考值仅供内部核对，不对外展示给老师。</div>
+          <div id="teacherStatsTable" class="summary"></div>
+        </div>
       </div>
     </section>
   </main>
 
-  <footer class="page-footer">“及”表示两个时段都占用；“或”表示系统从多个时段中自动选择一个不冲突的时段。</footer>
+  <footer class="page-footer">课表按所选周次显示当周课程；同一时间段有多门不同课程编号的课程时，格内会全部列出课程名称、授课教师、教学班名称与日期时间地点人员。同一教师在同一周同一时间段被安排两门及以上课程时，系统提示冲突并拒绝生成课表。“上课行政班 / 学生课表”按导入表「上课行政班」列拆分出的班级筛选项显示对应课程。课时统计仅汇总每位教师每周实际授课节次，参考值仅供内部核对。</footer>
 
 <script>
 "use strict";
@@ -1151,47 +1315,167 @@ details.bixiuke summary:hover { background: #f4f1ea; }
 /* ========== 配置 ========== */
 const DAYS = ["周一","周二","周三","周四","周五","周六","周日"];
 const DAY_INDEX = { "一":0, "二":1, "三":2, "四":3, "五":4, "六":5, "日":6, "天":6 };
-const PERIODS = 12; // 第1~12节
-const PALETTE = ["#e3efe6","#f7ead2","#f6e0d8","#eee6f2","#e9f0ec","#f3e2cf","#efeae0","#f7e6d2","#e6ebdf","#f8eecb"];
+const PERIODS = 12;            // 第1~12节
+const TOTAL_WEEKS = 16;        // 常规1-16教学周
+const PALETTE = ["#e3efe6","#f7ead2","#f6e0d8","#eee6f2","#e9f0ec","#f3e2cf","#efeae0","#f7e6d2","#e6ebdf","#f8eecb","#e6eef4","#f2e8ee"];
 
 /* ========== 全局状态 ========== */
-let courses = [];       // 课程数据
+let courses = [];                       // 课程数据（含解析后的排课安排）
+let teacherMinRef = new Map();          // 教师标识 -> 最低课时参考值（仅内部核对）
+let viewState = { mode: "teacher", selection: new Set(), search: "" };
+let selectedWeek = 1;                   // 当前显示周次（两个周次选择器共用）
+let exclusionByWeek = new Map();        // 周次 -> 被标记为避开的空白时段集合
+let lastWeekSchedule = new Map();       // 最近一次生成的课表：周次 -> (cellKey -> [课程条目])
+let lastGenerated = false;              // 最近一次生成是否成功
+let lastConflictPairs = [];             // 最近一次生成检测到的教师授课冲突
 
-/* ========== 示例 CSV（用于体验完整流程） ========== */
-const SAMPLE_CSV = [
-  "课程名,类型,时段,学分,教师",
-  "高等数学,必修,周一1-2及周三3-4,5,王老师",
-  "线性代数,必修,周五3-4,3,李老师",
-  "大学英语,必修,周二1-2或周四3-4,2,赵老师",
-  "数据结构,选修,周二3-4,4,陈老师",
-  "操作系统,选修,周一5-6或周三5-6,3,刘老师",
-  "计算机网络,选修,周四5-6或周五5-6,3,孙老师",
-  "人工智能,选修,周二7-8或周四7-8,2,周老师",
-  "数据库原理,选修,周三7-8及周五7-8,3,吴老师",
-  "编译原理,选修,周一9-10或周三9-10,3,郑老师",
-  "体育,选修,周五9-10,1,何老师"
-].join("\n");
-
-/* ========== 工具函数 ========== */
+/* ========== 基础工具 ========== */
 const cellKey = (d, p) => d + "-" + p;
-
+const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+function allWeeks() { return Array.from({ length: TOTAL_WEEKS }, (_, i) => i + 1); }
 function escapeHtml(s) {
-  return String(s).replace(/[&<>"']/g, ch => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[ch]));
+  return String(s == null ? "" : s).replace(/[&<>"']/g, ch => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[ch]));
+}
+const escapeWithBreaks = s => escapeHtml(String(s == null ? "" : s).replace(/\r\n?/g, "\n")).replace(/\n/g, "<br>");
+
+/* 解析周次文本 -> 升序去重数组；支持 1~16周 / 1-16 / 1,3,5 / 单周 / 双周 / 全周 */
+function parseWeeks(str) {
+  let s = String(str == null ? "" : str).trim();
+  if (!s || /^(全周|全部|所有|全学期|every|all)$/i.test(s)) return allWeeks();
+  if (/^(单周|单|奇数周|奇)$/.test(s)) return allWeeks().filter(w => w % 2 === 1);
+  if (/^(双周|双|偶数周|偶)$/.test(s)) return allWeeks().filter(w => w % 2 === 0);
+  const onlyOdd = /单周|奇数周/.test(s);
+  const onlyEven = /双周|偶数周/.test(s);
+  s = s.replace(/[～〜]/g, "~").replace(/至|到|—|–|－/g, "-");
+  const got = new Set();
+  let rest = s;
+  const rangeRe = /(\d{1,2})\s*周?\s*[-~]\s*第?\s*(\d{1,2})\s*周?/g;
+  let m;
+  while ((m = rangeRe.exec(s)) !== null) {
+    let a = parseInt(m[1], 10), b = parseInt(m[2], 10);
+    if (a > b) [a, b] = [b, a];
+    for (let w = a; w <= b; w++) if (w >= 1 && w <= TOTAL_WEEKS) got.add(w);
+    rest = rest.replace(m[0], " ");
+  }
+  const numRe = /(\d{1,2})/g;
+  let n;
+  while ((n = numRe.exec(rest)) !== null) {
+    const w = parseInt(n[1], 10);
+    if (w >= 1 && w <= TOTAL_WEEKS) got.add(w);
+  }
+  let out = [...got].sort((a, b) => a - b);
+  if (!out.length) return allWeeks();
+  if (onlyOdd) out = out.filter(w => w % 2 === 1);
+  if (onlyEven) out = out.filter(w => w % 2 === 0);
+  return out.length ? out : allWeeks();
 }
 
-/* 展开一个时段方案，得到它占用的所有格子 */
-function expandOption(option) {
-  const cells = [];
-  option.forEach(g => {
-    for (let p = g.start; p <= g.end; p++) cells.push(cellKey(g.day, p));
+function formatWeeks(weeks) {
+  if (!weeks || !weeks.length) return "全周";
+  if (weeks.length === TOTAL_WEEKS) return "全周";
+  const oddCount = weeks.filter(w => w % 2 === 1).length;
+  if (oddCount === weeks.length && oddCount === Math.ceil(TOTAL_WEEKS / 2)) return "单周";
+  if (oddCount === 0 && weeks.length === Math.floor(TOTAL_WEEKS / 2)) return "双周";
+  const parts = [];
+  let a = weeks[0], b = weeks[0];
+  for (let i = 1; i <= weeks.length; i++) {
+    if (i < weeks.length && weeks[i] === b + 1) { b = weeks[i]; }
+    else {
+      parts.push(a === b ? String(a) : a + "-" + b);
+      if (i < weeks.length) { a = weeks[i]; b = weeks[i]; }
+    }
+  }
+  return parts.join(",") + "周";
+}
+
+function weeksOverlap(x, y) {
+  if (!x || !y || !x.length || !y.length) return true;
+  const set = new Set(x);
+  return y.some(w => set.has(w));
+}
+
+/* ========== 教师与显示辅助 ========== */
+function teacherNameOf(o) { return String(o && o.teacher != null ? o.teacher : "").trim() || "未指定教师"; }
+function normalizeTeacherName(s) { return String(s == null ? "" : s).replace(/\s+/g, " ").trim(); }
+/* 同一教师以规范化姓名归并，保证导入课程与手动新增课程可以互相核对冲突 */
+function teacherKeyOf(o) {
+  const name = normalizeTeacherName(o && o.teacher);
+  if (name) return "NAME:" + name;
+  const id = String(o && o.teacherId != null ? o.teacherId : "").trim();
+  return id ? "ID:" + id : "";
+}
+function teacherLabelOf(o) {
+  const name = teacherNameOf(o);
+  const id = String(o && o.teacherId != null ? o.teacherId : "").trim();
+  return id ? `${name}（${id}）` : name;
+}
+const isRef = c => c.source === "history";
+/* 手动补录的新增课程在界面名称后带「（新增）」标识（仅用于显示，不修改课程原始名称） */
+const displayNameOf = o => o.name + (o.manual ? "（新增）" : "");
+
+/* “上课行政班”可包含多个班级（如用分号分隔）；拆分为去重后的班级列表，供课表分类筛选 */
+function adminClassesOf(value) {
+  const seen = new Set();
+  String(value == null ? "" : value)
+    .split(/[;；,，、|\r\n]+/)
+    .map(s => s.replace(/\u00a0/g, " ").replace(/\s+/g, " ").trim())
+    .filter(Boolean)
+    .forEach(name => seen.add(name));
+  return [...seen];
+}
+
+function colorIndexOf(key) {
+  const s = String(key == null ? "" : key);
+  let h = 0;
+  for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0;
+  return h % PALETTE.length;
+}
+function courseColorOf(o) { return PALETTE[colorIndexOf(o.courseId || o.id || o.code || o.name || "")]; }
+
+/* ========== 日期时间地点人员解析 ========== */
+/*
+ * 例：1~16周 星期四 7~8节 松江校区 1146-1147 张三
+ * 一个单元格可包含多段，使用换行或分号分隔；每段解析为独立的排课安排。
+ */
+function parseDateTimePlace(raw) {
+  const original = String(raw == null ? "" : raw).replace(/\u00a0/g, " ").replace(/<br\s*\/?>/gi, "\n").replace(/\r\n?/g, "\n").trim();
+  const meetings = [];
+  const errors = [];
+  if (!original) return { meetings, errors: ["日期时间地点人员为空"] };
+  const segments = original.split(/\n|[；;]+/).map(s => s.replace(/\s+/g, " ").trim()).filter(Boolean);
+  segments.forEach(seg => {
+    const dm = seg.match(/(?:星期|周)\s*([一二三四五六日天1-7])/);
+    if (!dm) { errors.push(`无法识别星期：${seg}`); return; }
+    let day;
+    if (/^[1-7]$/.test(dm[1])) day = parseInt(dm[1], 10) - 1;
+    else day = DAY_INDEX[dm[1]];
+    if (day === undefined || day < 0 || day > 6) { errors.push(`无法识别星期：${seg}`); return; }
+    const before = seg.slice(0, dm.index).trim();
+    if (!/\d|单周|双周|全周/.test(before)) { errors.push(`无法识别周次：${seg}`); return; }
+    const weeks = parseWeeks(before);
+    const after = seg.slice(dm.index + dm[0].length);
+    const pm = after.match(/(?:第\s*)?(\d{1,2})\s*(?:(?:[-~～—–－至到]|[,，、])\s*(\d{1,2}))?\s*节/);
+    if (!pm) { errors.push(`无法识别节次：${seg}`); return; }
+    let start = parseInt(pm[1], 10);
+    let end = pm[2] ? parseInt(pm[2], 10) : start;
+    if (start > end) [start, end] = [end, start];
+    if (start < 1 || start > PERIODS) { errors.push(`节次超出第1~${PERIODS}节范围：${seg}`); return; }
+    end = clamp(end, 1, PERIODS);
+    const place = (after.slice(0, pm.index) + after.slice(pm.index + pm[0].length)).replace(/^[\s,，:：\-]+|[\s,，]+$/g, "").trim();
+    meetings.push({ weeks, weekRaw: before, day, start, end, raw: seg, place });
   });
-  return cells;
+  return { meetings, errors };
 }
 
-/* 把一个时段方案转成可读文字 */
-function describeOption(option) {
-  return option.map(g => `${DAYS[g.day]}第${g.start}${g.end > g.start ? "-" + g.end : ""}节`).join(" 及 ");
+function unionWeeks(meetings) {
+  const set = new Set();
+  (meetings || []).forEach(m => (m.weeks || []).forEach(w => set.add(w)));
+  return [...set].sort((a, b) => a - b);
 }
+function weeklyPeriodsOfMeetings(meetings) {
+  return (meetings || []).reduce((sum, m) => sum + (m.end - m.start + 1), 0);
+}
+function weeklyPeriodsOfCourse(c) { return weeklyPeriodsOfMeetings(c.meetings); }
 
 /* ========== CSV 解析（支持引号、BOM、GBK） ========== */
 function parseCSV(text) {
@@ -1218,90 +1502,156 @@ function parseCSV(text) {
   return rows.filter(r => r.some(c => c.trim() !== ""));
 }
 
-/* 解析 "周X a-b" 形式，返回 [{day,start,end}, ...] */
-function parseSlotGroups(str) {
-  const groups = [];
-  const re = /周\s*([一二三四五六日天1-7])\s*第?\s*(\d{1,2})\s*(?:[-~—－至到]\s*(\d{1,2}))?\s*节?/g;
-  let m;
-  while ((m = re.exec(str)) !== null) {
-    let d = DAY_INDEX[m[1]];
-    if (d === undefined && /^[1-7]$/.test(m[1])) d = parseInt(m[1], 10) - 1;
-    if (d === undefined || d < 0 || d > 6) continue;
-    let start = Math.max(1, Math.min(PERIODS, parseInt(m[2], 10)));
-    let end = m[3] ? Math.max(1, Math.min(PERIODS, parseInt(m[3], 10))) : start;
-    if (end < start) [start, end] = [end, start];
-    groups.push({ day: d, start, end });
-  }
-  return groups;
+/* ========== 教务教学任务表表头识别 ========== */
+const FIELD_ALIASES = {
+  code:               ["课程代码","课程编号","课程号","课程代号","课程id","课程序号"],
+  name:               ["课程名称","课程名"],
+  credits:            ["学分"],
+  classCode:          ["教学班代码","教学班编号"],
+  className:          ["教学班名称","教学班名"],
+  department:         ["开课部门","开课院系"],
+  campus:             ["授课校区","校区"],
+  category:           ["课程类别"],
+  nature:             ["课程性质"],
+  required:           ["是否必修","是否必修课"],
+  taskType:           ["任务类型"],
+  examType:           ["考核方式","考试方式"],
+  language:           ["授课语言"],
+  suggestedWeeks:     ["建议排课周次","建议周次","排课周次"],
+  totalHours:         ["总学时"],
+  weekCount:          ["周数"],
+  weeklyHours:        ["周学时","周课时"],
+  theoryHours:        ["理论学时"],
+  practiceHours:      ["实践学时"],
+  scheduleRemark:     ["排课备注"],
+  teacher:            ["授课教师","任课教师","教师姓名","主讲教师"],
+  teacherId:          ["教师工号","工号","教职工号"],
+  teacherDept:        ["教师所属部门","教师所属院系"],
+  title:              ["职称"],
+  scheduleRaw:        ["日期时间地点人员","日期时间地点","上课时间地点人员"],
+  scheduledHours:     ["已排学时"],
+  cultivationType:    ["培养类型"],
+  grade:              ["上课年级"],
+  majorOrg:           ["上课专业院系"],
+  major:              ["上课专业"],
+  adminClass:         ["上课行政班","行政班"],
+  enrollmentLimit:    ["选课人数上限"],
+  enrolled:           ["上课人数"]
+};
+
+const normHeader = s => String(s == null ? "" : s).toLowerCase().replace(/[\s()（）:：·_\-\[\]【】]/g, "");
+
+function detectColumns(header) {
+  const norm = header.map(normHeader);
+  const used = new Set();
+  const col = {};
+  Object.keys(FIELD_ALIASES).forEach(k => { col[k] = -1; });
+  // 第一轮：精确匹配
+  Object.keys(FIELD_ALIASES).forEach(k => {
+    const idx = norm.findIndex((h, i) => !used.has(i) && FIELD_ALIASES[k].some(a => h === normHeader(a)));
+    if (idx >= 0) { col[k] = idx; used.add(idx); }
+  });
+  // 第二轮：包含匹配（表头偶有括号说明）
+  Object.keys(FIELD_ALIASES).forEach(k => {
+    if (col[k] >= 0) return;
+    const keys = FIELD_ALIASES[k].map(normHeader).filter(a => a.length >= 2);
+    const idx = norm.findIndex((h, i) => !used.has(i) && keys.some(a => h.includes(a)));
+    if (idx >= 0) { col[k] = idx; used.add(idx); }
+  });
+  return col;
 }
 
-/* "或" 分方案，"及" 分同一方案内的多个时段 */
-function parseTime(str) {
-  return String(str)
-    .split(/或|\|/)
-    .map(part => part.split(/及|\+|&/).flatMap(parseSlotGroups))
-    .filter(option => option.length > 0);
+function parseNumberText(v) {
+  const s = String(v == null ? "" : v).replace(/[^\d.\-]/g, "");
+  if (!s) return null;
+  const n = parseFloat(s);
+  return Number.isFinite(n) ? n : null;
 }
 
-/* 把 CSV 行转成课程数据 */
-function buildCourses(rows) {
+/* 把 CSV/Excel 行转为课程数据（追加到 courses，不覆盖其他来源） */
+function buildCourses(rows, mode) {
   const errors = [];
-  const header = rows[0].map(h => h.trim());
-  const aliases = {
-    name:    ["课程名","课程名称","课程","name","course"],
-    type:    ["类型","课程类型","性质","必修选修","type"],
-    time:    ["时段","上课时间","时间","节次","time","slot"],
-    credit:  ["学分","credit"],
-    teacher: ["教师","老师","任课教师","teacher"]
-  };
-  const findCol = keys => header.findIndex(h => keys.some(k => h.toLowerCase() === k.toLowerCase()));
-  let col = {
-    name: findCol(aliases.name), type: findCol(aliases.type),
-    time: findCol(aliases.time), credit: findCol(aliases.credit), teacher: findCol(aliases.teacher)
-  };
-  let dataRows;
-  if (col.name >= 0 && col.time >= 0) {
-    dataRows = rows.slice(1);
-  } else {
-    // 无表头：按 课程名,类型,时段,学分,教师 的顺序读
-    col = { name:0, type:1, time:2, credit:3, teacher:4 };
-    dataRows = rows;
+  if (!rows.length) return { errors: ["文件为空或未读到有效内容。"], added: 0, col: {} };
+  const header = rows[0].map(h => String(h == null ? "" : h).trim());
+  const col = detectColumns(header);
+  const requiredCols = [
+    ["code", "课程代码/课程编号"], ["name", "课程名称"], ["teacher", "授课教师"],
+    ["className", "教学班名称"], ["scheduleRaw", "日期时间地点人员"], ["cultivationType", "培养类型"]
+  ];
+  const missing = requiredCols.filter(([k]) => col[k] < 0).map(([, label]) => label);
+  if (missing.length) {
+    return { errors: [`未识别到必需表头：${missing.join("、")}。请使用教务系统导出的教学任务表（保留表头行）`], added: 0, col };
   }
-  const get = (r, k) => col[k] >= 0 && col[k] < r.length ? String(r[col[k]]).trim() : "";
+
+  const dataRows = rows.slice(1);
+  const get = (r, k) => col[k] >= 0 && col[k] < r.length ? String(r[col[k]] == null ? "" : r[col[k]]).trim() : "";
+  const source = mode === "history" ? "history" : "current";
+  const existingIds = new Set(courses.map(c => c.id));
+  let added = 0;
 
   dataRows.forEach((r, i) => {
+    const rowNo = i + 2;
+    const code = get(r, "code");
     const name = get(r, "name");
-    if (!name) { errors.push(`第 ${i + 1} 行缺少课程名，已跳过`); return; }
-    const timeRaw = get(r, "time");
-    const options = parseTime(timeRaw);
-    if (!options.length) { errors.push(`「${name}」的时段无法识别：${timeRaw}`); return; }
-    const typeRaw = get(r, "type");
-    const isRequired = /必修|必选|required/i.test(typeRaw);
+    if (!code) { errors.push(`第 ${rowNo} 行缺少课程编号（课程代码），已跳过`); return; }
+    if (!name) { errors.push(`第 ${rowNo} 行「${code}」缺少课程名称，已跳过`); return; }
+    const teacher = get(r, "teacher");
+    const teachingClass = get(r, "className");
+    const scheduleRaw = get(r, "scheduleRaw");
+    const cultivationType = get(r, "cultivationType");
+    if (!teacher) { errors.push(`第 ${rowNo} 行「${code}」缺少授课教师，已跳过`); return; }
+    if (!teachingClass) { errors.push(`第 ${rowNo} 行「${code}」缺少教学班名称，已跳过`); return; }
+    if (!cultivationType) { errors.push(`第 ${rowNo} 行「${code}」缺少培养类型，已跳过`); return; }
+    const id = source + ":" + code;
+    if (existingIds.has(id) || courses.some(c => c.manual && c.code === code)) {
+      errors.push(`课程编号「${code}」重复，第 ${rowNo} 行已跳过`); return;
+    }
+    const parsed = parseDateTimePlace(scheduleRaw);
+    if (!parsed.meetings.length) {
+      errors.push(`第 ${rowNo} 行「${name}」的日期时间地点人员无法识别：${scheduleRaw || "（空）"}`); return;
+    }
+    const meetings = parsed.meetings;
+    const requiredRaw = get(r, "required");
+    const weeklyField = parseNumberText(get(r, "weeklyHours"));
+    const computedWeekly = weeklyPeriodsOfMeetings(meetings);
     courses.push({
-      id: "c-" + courses.length,
-      name,
-      type: isRequired ? "required" : "elective",
-      credit: get(r, "credit"),
-      teacher: get(r, "teacher"),
-      timeRaw,
-      options,
-      fixed: isRequired && options.length === 1   // 时段唯一且为必修 → 锁定格
+      id, code, name, teacher, teacherId: get(r, "teacherId"),
+      teachingClass, teachingClassCode: get(r, "classCode"),
+      cultivationType, dateTimePlaceRaw: scheduleRaw, meetings,
+      weeks: unionWeeks(meetings), hours: computedWeekly || weeklyField || 2,
+      weeklyHours: weeklyField == null ? computedWeekly : weeklyField,
+      totalHours: parseNumberText(get(r, "totalHours")),
+      weekCount: parseNumberText(get(r, "weekCount")),
+      credits: get(r, "credits"), department: get(r, "department"), campus: get(r, "campus"),
+      category: get(r, "category"), nature: get(r, "nature"), requiredRaw,
+      type: /必修|必选|required/i.test(requiredRaw) ? "required" : "elective",
+      typeRaw: requiredRaw || get(r, "nature"),
+      taskType: get(r, "taskType"), examType: get(r, "examType"), language: get(r, "language"),
+      suggestedWeeks: get(r, "suggestedWeeks"), theoryHours: get(r, "theoryHours"),
+      practiceHours: get(r, "practiceHours"), scheduleRemark: get(r, "scheduleRemark"),
+      scheduledHours: get(r, "scheduledHours"), grade: get(r, "grade"), major: get(r, "major"),
+      majorOrg: get(r, "majorOrg"), adminClass: get(r, "adminClass"),
+      teacherDept: get(r, "teacherDept"), title: get(r, "title"),
+      enrollmentLimit: get(r, "enrollmentLimit"), enrolled: get(r, "enrolled"),
+      source, manual: false
     });
+    existingIds.add(id);
+    added++;
   });
-  return errors;
+
+  if (!added && !courses.length) errors.push("未能解析出任何课程，请检查文件表头与内容后重试。");
+  return { errors, added, col };
 }
 
-/* ========== 建表函数 ========== */
+/* ========== 建表与调整预排限制 ========== */
 function buildScheduleTable(tableEl, opts = {}) {
   const { clickable = true } = opts;
   tableEl.innerHTML = "";
-
   const thead = document.createElement("thead");
   const headRow = document.createElement("tr");
   const corner = document.createElement("th");
   corner.textContent = "节次";
   headRow.appendChild(corner);
-
   DAYS.forEach((day, dayIdx) => {
     const th = document.createElement("th");
     th.textContent = day;
@@ -1328,7 +1678,6 @@ function buildScheduleTable(tableEl, opts = {}) {
       th.addEventListener("click", () => toggleRow(th, p));
     }
     tr.appendChild(th);
-
     DAYS.forEach((_, dayIdx) => {
       const td = document.createElement("td");
       td.dataset.day = dayIdx;
@@ -1341,342 +1690,719 @@ function buildScheduleTable(tableEl, opts = {}) {
   tableEl.appendChild(tbody);
 }
 
-/* ========== 排除格子的通用操作 ========== */
 function setExcluded(td, on) {
-  if (td.classList.contains("locked")) return false;  // 固定必修课不可打叉
+  if (td.classList.contains("locked")) return false;
   td.classList.toggle("excluded", on);
   td.textContent = on ? "✕" : "";
   return true;
 }
-
 function allCellsOff(cells) {
   const free = [...cells].filter(td => !td.classList.contains("locked"));
   return free.length > 0 && free.every(td => td.classList.contains("excluded"));
 }
-
 function refreshHeaderStates() {
   const grid = document.getElementById("exclusionGrid");
+  if (!grid) return;
   grid.querySelectorAll("thead th[data-day]").forEach(th => {
-    const cells = grid.querySelectorAll(`tbody td[data-day="${th.dataset.day}"]`);
-    th.classList.toggle("col-off", allCellsOff(cells));
+    th.classList.toggle("col-off", allCellsOff(grid.querySelectorAll(`tbody td[data-day="${th.dataset.day}"]`)));
   });
   grid.querySelectorAll("tbody th[data-period]").forEach(th => {
-    const cells = grid.querySelectorAll(`tbody td[data-period="${th.dataset.period}"]`);
-    th.classList.toggle("row-off", allCellsOff(cells));
+    th.classList.toggle("row-off", allCellsOff(grid.querySelectorAll(`tbody td[data-period="${th.dataset.period}"]`)));
   });
 }
-
-function toggleCell(td) {
-  setExcluded(td, !td.classList.contains("excluded"));
-  refreshHeaderStates();
+function syncExclusionsFromGrid() {
+  const set = new Set();
+  document.querySelectorAll("#exclusionGrid tbody td.excluded").forEach(td => set.add(cellKey(+td.dataset.day, +td.dataset.period)));
+  if (set.size) exclusionByWeek.set(selectedWeek, set);
+  else exclusionByWeek.delete(selectedWeek);
 }
-
+function toggleCell(td) {
+  if (!setExcluded(td, !td.classList.contains("excluded"))) return;
+  refreshHeaderStates();
+  syncExclusionsFromGrid();
+}
 function toggleColumn(th, dayIdx) {
   const grid = document.getElementById("exclusionGrid");
   const cells = [...grid.querySelectorAll(`tbody td[data-day="${dayIdx}"]`)];
   const turnOn = !allCellsOff(cells);
   cells.forEach(td => setExcluded(td, turnOn));
   refreshHeaderStates();
+  syncExclusionsFromGrid();
 }
-
 function toggleRow(th, period) {
   const grid = document.getElementById("exclusionGrid");
   const cells = [...grid.querySelectorAll(`tbody td[data-period="${period}"]`)];
   const turnOn = !allCellsOff(cells);
   cells.forEach(td => setExcluded(td, turnOn));
   refreshHeaderStates();
+  syncExclusionsFromGrid();
+}
+function clearExclusions() {
+  exclusionByWeek = new Map();
+  paintAdjustmentGrid();
+  setStatus("已清空全部限制。", "info");
 }
 
-/* ========== 三个快捷限制按钮 ========== */
-function handleQuick(kind) {
-  const grid = document.getElementById("exclusionGrid");
-  if (kind === "clear") {
-    grid.querySelectorAll("tbody td").forEach(td => setExcluded(td, false));
-    refreshHeaderStates();
-    setStatus("已清空全部限制（固定必修课格子不受影响）。", "info");
-    return;
-  }
-  const periods = kind === "early" ? [1, 2] : [11, 12];
-  const cells = [...grid.querySelectorAll("tbody td")].filter(td => periods.includes(+td.dataset.period));
-  const free = cells.filter(td => !td.classList.contains("locked"));
-  const turnOn = !(free.length > 0 && free.every(td => td.classList.contains("excluded")));
-  cells.forEach(td => setExcluded(td, turnOn));
-  refreshHeaderStates();
-  const label = kind === "early" ? "第1~2节" : "第11~12节";
-  setStatus(turnOn ? `已设置：${label}不排课（已跳过锁定的必修课）。` : `已取消「${label}不排课」限制。`, "info");
-}
-
-/* ========== 数据载入与界面渲染 ========== */
+/* ========== 通用提示 ========== */
 function showError(id, text) {
   const el = document.getElementById(id);
   el.textContent = text;
   el.className = text ? "error" : "";
 }
-
 function setStatus(text, level = "info") {
   const el = document.getElementById("status");
   el.textContent = text;
   el.className = "status" + (level === "error" ? " error" : level === "success" ? " success" : "");
 }
 
-function renderSelector() {
-  const wrap = document.getElementById("selectorWrap");
-  const electives = courses.filter(c => c.type === "elective");
-  wrap.innerHTML = electives.length
-    ? electives.map(c => `
-        <label class="course-item">
-          <input type="checkbox" class="course-check" value="${c.id}" checked>
-          <span>
-            <span class="course-name">${escapeHtml(c.name)}</span>
-            <span class="course-meta">${c.credit ? escapeHtml(c.credit) + " 学分 · " : ""}${escapeHtml(c.timeRaw)}${c.teacher ? " · " + escapeHtml(c.teacher) : ""}</span>
-          </span>
-        </label>`).join("")
-    : '<p class="hint">尚未载入课程数据。上传 CSV 或点击「载入示例数据」后，可在此勾选选修课。</p>';
-
-  const required = courses.filter(c => c.type === "required");
-  document.getElementById("bixiuke").innerHTML = required.length
-    ? required.map(c => `<li>${escapeHtml(c.name)} <span class="course-meta">${escapeHtml(c.timeRaw)}${c.fixed ? "（固定时段）" : "（系统自动选择时段）"}</span></li>`).join("")
-    : "<li>暂无必修课</li>";
+/* ========== 周次选择 ========== */
+function populateWeekSelectors() {
+  const options = Array.from({ length: TOTAL_WEEKS }, (_, i) => `<option value="${i + 1}">第 ${i + 1} 周</option>`).join("");
+  ["adjustWeek", "viewWeek"].forEach(id => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.innerHTML = options;
+    el.value = String(selectedWeek);
+  });
+}
+function syncWeekSelectors() {
+  ["adjustWeek", "viewWeek"].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.value = String(selectedWeek);
+  });
+}
+function setSelectedWeek(week) {
+  const w = clamp(parseInt(week, 10) || 1, 1, TOTAL_WEEKS);
+  selectedWeek = w;
+  syncWeekSelectors();
+  paintAdjustmentGrid();
+  refreshView();
 }
 
-/* 把固定时段必修课写进预览表并锁定 */
-function applyLockedCells() {
-  const grid = document.getElementById("exclusionGrid");
-  const conflicts = [];
-  courses.filter(c => c.fixed).forEach(c => {
-    expandOption(c.options[0]).forEach(k => {
-      const [d, p] = k.split("-").map(Number);
-      const td = grid.querySelector(`td[data-day="${d}"][data-period="${p}"]`);
-      if (!td) return;
-      if (td.classList.contains("locked")) {
-        conflicts.push(`${DAYS[d]}第${p}节「${c.name}」与其他固定必修课重叠`);
-      } else {
-        td.classList.add("locked");
-        td.classList.remove("excluded");
-        td.textContent = c.name;
-        td.title = `固定必修课：${c.name}（不可打叉）`;
-      }
+/* ========== 课程数据展示 ========== */
+function renderTeacherReq() {
+  const box = document.getElementById("teacherReqList");
+  const seen = new Map();
+  courses.forEach(c => {
+    const k = teacherKeyOf(c);
+    if (k && !seen.has(k)) seen.set(k, { key: k, label: teacherLabelOf(c) });
+  });
+  if (!seen.size) {
+    box.innerHTML = '<p class="hint">载入数据后，可在此录入每位教师的最低课时参考值。</p>';
+    document.getElementById("teacherReqHint").textContent = "";
+    return;
+  }
+  box.innerHTML = [...seen.values()].map(t => {
+    const v = teacherMinRef.get(t.key);
+    return `<label class="teacher-req-item">
+      <span class="teacher-req-name" title="${escapeHtml(t.label)}">${escapeHtml(t.label)}</span>
+      <input type="number" min="0" max="60" step="1" class="teacher-req-input" data-teacher="${escapeHtml(t.key)}" value="${v == null ? "" : v}" placeholder="不设">
+      <span class="teacher-req-unit">节/周</span>
+    </label>`;
+  }).join("");
+  document.getElementById("teacherReqHint").textContent =
+    "留空表示不设参考值。此处数值只用于内部核对，不参与排课校验，也不会出现在教师个人课表中。";
+}
+
+function renderCourseList() {
+  const box = document.getElementById("courseList");
+  /* 导入文件得到的课程在前，手动补充录入的新增课程排在其后 */
+  const imported = courses.filter(c => !c.manual);
+  const manual = courses.filter(c => c.manual);
+  const list = imported.concat(manual);
+  if (!list.length) { box.innerHTML = '<p class="hint">尚未导入课程，也尚未手动录入课程。</p>'; return; }
+  const header = ["课程代码","课程名称","授课教师","教学班名称","上课行政班","日期时间地点人员","培养类型","操作"];
+  const colWidths = [90, 120, 78, 150, 225, 225, 75, 75];
+  box.innerHTML = `<div class="summary"><table class="course-list-table"><colgroup>${colWidths.map(w => `<col style="width:${w}px">`).join("")}</colgroup><thead><tr>${header.map(h => `<th>${h}</th>`).join("")}</tr></thead><tbody>${
+    list.map(c => `<tr${c.manual ? ' class="manual-row"' : ""}>
+      <td>${escapeHtml(c.code)}</td>
+      <td>${escapeHtml(c.name)}${c.manual ? '<span class="new-tag">（新增）</span>' : ""}</td>
+      <td>${escapeHtml(teacherNameOf(c))}</td>
+      <td>${escapeHtml(c.teachingClass || "—")}</td>
+      <td class="admin-class-column">${adminClassesOf(c.adminClass).length ? adminClassesOf(c.adminClass).map(escapeHtml).join("<br>") : "—"}</td>
+      <td class="schedule-column">${escapeWithBreaks(c.dateTimePlaceRaw || "—")}</td>
+      <td>${escapeHtml(c.cultivationType || "—")}</td>
+      <td><button type="button" class="btn btn-sm" data-del="${escapeHtml(c.id)}">删除</button></td>
+    </tr>`).join("")
+  }</tbody></table></div>`;
+}
+
+/* 把某一门课的某一段排课安排转成课表条目 */
+function entryFromMeeting(c, m) {
+  return {
+    courseId: c.id, code: c.code, name: c.name, manual: !!c.manual,
+    teacher: c.teacher, teacherId: c.teacherId,
+    teachingClass: c.teachingClass, teachingClassCode: c.teachingClassCode,
+    adminClass: c.adminClass,
+    cultivationType: c.cultivationType, dateTimePlace: m.raw, dateTimePlaceFull: c.dateTimePlaceRaw,
+    weeks: m.weeks, weekRaw: m.weekRaw, day: m.day, start: m.start, end: m.end,
+    source: c.source
+  };
+}
+
+/* 生成所有周次的课表映射：周次 -> (格子键 -> 该格内全部课程条目) */
+function buildWeekSchedule(courseList) {
+  const schedule = new Map();
+  for (let w = 1; w <= TOTAL_WEEKS; w++) schedule.set(w, new Map());
+  (courseList || []).forEach(c => {
+    (c.meetings || []).forEach(m => {
+      const entry = entryFromMeeting(c, m);
+      m.weeks.forEach(w => {
+        if (w < 1 || w > TOTAL_WEEKS) return;
+        const weekMap = schedule.get(w);
+        for (let p = m.start; p <= m.end; p++) {
+          const key = cellKey(m.day, p);
+          if (!weekMap.has(key)) weekMap.set(key, []);
+          weekMap.get(key).push(entry);
+        }
+      });
     });
   });
-  return conflicts;
+  return schedule;
+}
+
+/* 同一格内全部课程按堆叠卡片显示，包含要求的四项信息 */
+function renderEntriesHtml(list) {
+  return `<div class="course-stack">${list.map(v => `<div class="course-block" style="background-color:${courseColorOf(v)}">
+    <div class="cell-code">${escapeHtml(v.code || "")}</div>
+    <div class="cell-course">${escapeHtml(displayNameOf(v))}</div>
+    <div class="cell-line"><span class="field-label">授课教师：</span>${escapeHtml(v.teacher || "—")}</div>
+    <div class="cell-line"><span class="field-label">教学班名称：</span>${escapeHtml(v.teachingClass || "—")}</div>
+    <div class="cell-line cell-datetime"><span class="field-label">日期时间地点人员：</span>${escapeHtml(v.dateTimePlace || v.dateTimePlaceFull || "—")}</div>
+  </div>`).join("")}</div>`;
+}
+
+/* 调整预排限制：按当前选择的周次显示当周全部已排课程，并还原该周的避开标记 */
+function paintAdjustmentGrid() {
+  const table = document.getElementById("exclusionGrid");
+  if (!table) return;
+  buildScheduleTable(table, { clickable: true });
+  const weekMap = buildWeekSchedule(courses).get(selectedWeek) || new Map();
+  const ids = new Set();
+  weekMap.forEach((list, key) => {
+    const [d, p] = key.split("-").map(Number);
+    const td = table.querySelector(`td[data-day="${d}"][data-period="${p}"]`);
+    if (!td) return;
+    list.forEach(v => ids.add(v.courseId));
+    td.classList.add("locked", "filled");
+    td.innerHTML = renderEntriesHtml(list);
+    td.title = list.map(v => `${v.code} ${v.name}｜${v.teacher}｜${v.teachingClass}｜${v.dateTimePlace}`).join("\n");
+  });
+  const excluded = exclusionByWeek.get(selectedWeek);
+  if (excluded) {
+    excluded.forEach(key => {
+      const [d, p] = key.split("-").map(Number);
+      const td = table.querySelector(`tbody td[data-day="${d}"][data-period="${p}"]`);
+      if (td && !td.classList.contains("locked")) setExcluded(td, true);
+    });
+  }
+  refreshHeaderStates();
+  const info = document.getElementById("adjustWeekInfo");
+  if (info) info.textContent = courses.length
+    ? `第 ${selectedWeek} 周 · 已排 ${ids.size} 门课程 · ${weekMap.size} 个时段有课`
+    : "尚未导入课程";
 }
 
 function clearResult() {
-  buildScheduleTable(document.getElementById("resultGrid"), { clickable: false });
-  document.getElementById("summary").innerHTML = "";
-  document.getElementById("legend").innerHTML = "";
+  lastWeekSchedule = new Map();
+  lastGenerated = false;
+  lastConflictPairs = [];
+  const stats = document.getElementById("teacherStatsTable");
+  if (stats) stats.innerHTML = "";
 }
 
-function loadCoursesFromCSV(text, label) {
-  courses = [];
-  const rows = parseCSV(text.replace(/^\uFEFF/, ""));
+function refreshAfterCourseChange() {
+  paintAdjustmentGrid();
+  renderTeacherReq();
+  renderCourseList();
+  clearResult();
+  refreshView();
+  const cur = courses.filter(c => c.source === "current").length;
+  const his = courses.filter(c => c.source === "history").length;
+  const manual = courses.filter(c => c.manual).length;
+  document.getElementById("importInfo").textContent =
+    `当前数据集：本学期课程 ${cur} 门（其中手动录入 ${manual} 门）、历史参考 ${his} 门，合计 ${courses.length} 门。`;
+}
+
+/* ========== 文件读取：CSV / Excel（.xls / .xlsx） ========== */
+function loadSheetJS() {
+  return new Promise(resolve => {
+    if (window.XLSX) { resolve(window.XLSX); return; }
+    const s = document.createElement("script");
+    s.src = "https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js";
+    s.onload = () => resolve(window.XLSX || null);
+    s.onerror = () => resolve(null);
+    document.head.appendChild(s);
+  });
+}
+
+async function readFileText(file) {
+  const ext = (file.name.split(".").pop() || "").toLowerCase();
+  if (ext === "xlsx" || ext === "xls") {
+    const XLSX = await loadSheetJS();
+    if (!XLSX) throw new Error("无法加载 Excel 解析组件（需联网一次）；请在 Excel 中「另存为 CSV UTF-8」后重试。");
+    const wb = XLSX.read(await file.arrayBuffer(), { type: "array" });
+    const ws = wb.Sheets[wb.SheetNames[0]];
+    if (!ws) throw new Error("Excel 文件中未找到工作表。");
+    return XLSX.utils.sheet_to_csv(ws, { blankrows: false });
+  }
+  const buf = await file.arrayBuffer();
+  try { return new TextDecoder("utf-8", { fatal: true }).decode(buf); }
+  catch (e) {
+    try { return new TextDecoder("gbk").decode(buf); }
+    catch (e2) { return new TextDecoder("utf-8").decode(buf); }
+  }
+}
+
+/* ========== 导入入口 ========== */
+function loadCoursesFromCSV(text, label, mode, replaceMode = true) {
+  const rows = parseCSV(String(text).replace(/^\uFEFF/, ""));
   if (!rows.length) { showError("uploadError", "文件为空或未读到有效内容。"); return; }
-  const errs = buildCourses(rows);
-  if (!courses.length) {
-    showError("uploadError", errs.length ? errs.join("；") : "未能解析出任何课程，请检查 CSV 格式。");
+
+  const snapshot = courses.slice();
+  if (replaceMode) {
+    const target = mode === "history" ? "history" : "current";
+    courses = courses.filter(c => target === "current" ? (c.manual || c.source !== "current") : c.source !== "history");
+  }
+  const res = buildCourses(rows, mode);
+  if (res.errors.length && (!res.added || !courses.length)) {
+    courses = snapshot;
+    showError("uploadError", "导入格式错误：" + res.errors.slice(0, 4).join("；"));
     return;
   }
-  buildScheduleTable(document.getElementById("exclusionGrid"), { clickable: true });
-  const conflicts = applyLockedCells();
-  renderSelector();
-  clearResult();
-  showError("uploadError", "");
-  document.getElementById("selectError").textContent = "";
 
-  const reqCount = courses.filter(c => c.type === "required").length;
-  const eleCount = courses.length - reqCount;
-  const fixedCount = courses.filter(c => c.fixed).length;
-  let msg = `已载入${label}：共 ${courses.length} 门课（必修 ${reqCount}、选修 ${eleCount}），其中 ${fixedCount} 门固定时段必修课已锁定在预览表中。`;
-  if (errs.length) msg += ` 有 ${errs.length} 行被跳过：${errs.slice(0, 2).join("；")}`;
-  if (conflicts.length) msg += ` 注意：${conflicts.join("；")}`;
-  setStatus(msg, conflicts.length ? "error" : "info");
+  refreshAfterCourseChange();
+  const cur = courses.filter(c => c.source === "current").length;
+  const his = courses.filter(c => c.source === "history").length;
+  let msg = `已导入${label}：新增 ${res.added || 0} 门课程（当前共 ${courses.length} 门：本学期/手动 ${cur}、历史参考 ${his}）。`;
+  msg += ` 可在第 3 步选择第 1~${TOTAL_WEEKS} 周查看当周已排课程，再点击「生成预排课表」核对教师授课冲突。`;
+  showError("uploadError", res.errors.length ? `部分行未导入：${res.errors.slice(0, 3).join("；")}` : "");
+  setStatus(msg, "info");
 }
 
 async function handleFile(file) {
   try {
-    const buf = await file.arrayBuffer();
-    let text;
-    try {
-      text = new TextDecoder("utf-8", { fatal: true }).decode(buf);
-    } catch (e) {
-      try { text = new TextDecoder("gbk").decode(buf); }
-      catch (e2) { text = new TextDecoder("utf-8").decode(buf); }
-    }
-    loadCoursesFromCSV(text, `「${file.name}」`);
+    const text = await readFileText(file);
+    const mode = document.getElementById("importMode").value;
+    loadCoursesFromCSV(text, `「${file.name}」`, mode);
   } catch (e) {
-    showError("uploadError", "读取文件失败：" + e.message);
+    showError("uploadError", "导入失败：" + e.message);
   }
 }
 
-/* ========== 排课算法 ========== */
-function getExcludedKeys() {
-  const grid = document.getElementById("exclusionGrid");
-  return new Set([...grid.querySelectorAll("tbody td.excluded")]
-    .map(td => cellKey(+td.dataset.day, +td.dataset.period)));
-}
+/* ========== 手动补充录入新增课程 ========== */
+const MANUAL_REQUIRED_FIELDS = [
+  ["fCode", "课程代码"], ["fName", "课程名称"], ["fTeacher", "授课教师"],
+  ["fTeachingClass", "教学班名称"], ["fDateTimePlace", "日期时间地点人员"], ["fCultivationType", "培养类型"]
+];
 
-function selectedElectiveIds() {
-  return new Set([...document.querySelectorAll(".course-check:checked")].map(el => el.value));
-}
-
-/* 一个方案是否可用：不占排除格、不占已排课程、自身不重叠 */
-function feasibleOptions(course, excluded, occupied) {
-  return course.options.filter(option => {
-    const cells = expandOption(option);
-    if (new Set(cells).size !== cells.length) return false;
-    return cells.every(k => !excluded.has(k) && !occupied.has(k));
+function addManualCourse() {
+  const val = id => {
+    const el = document.getElementById(id);
+    return el ? String(el.value == null ? "" : el.value).trim() : "";
+  };
+  const err = document.getElementById("formError");
+  const missing = MANUAL_REQUIRED_FIELDS.filter(([id]) => !val(id)).map(([, label]) => label);
+  if (missing.length) {
+    err.textContent = `以下必填项不能为空：${missing.join("、")}。`;
+    return;
+  }
+  const code = val("fCode"), name = val("fName"), teacher = val("fTeacher");
+  const teachingClass = val("fTeachingClass"), dateRaw = val("fDateTimePlace"), cultivationType = val("fCultivationType");
+  if (courses.some(c => c.code === code)) {
+    err.textContent = "该课程代码已存在于当前数据集，请修改后再添加。";
+    return;
+  }
+  const parsed = parseDateTimePlace(dateRaw);
+  if (!parsed.meetings.length) {
+    err.textContent = `日期时间地点人员无法识别：${dateRaw}（示例：1~16周 星期四 7~8节 松江校区 1146-1147 张三）`;
+    return;
+  }
+  const meetings = parsed.meetings;
+  const weekly = weeklyPeriodsOfMeetings(meetings);
+  courses.push({
+    id: "MANUAL:" + code, code, name, teacher, teacherId: "",
+    teachingClass, teachingClassCode: "", cultivationType,
+    dateTimePlaceRaw: dateRaw, meetings,
+    weeks: unionWeeks(meetings), hours: weekly || 2, weeklyHours: weekly || 2,
+    totalHours: null, weekCount: null, credits: "", department: "", campus: "",
+    category: "", nature: "", requiredRaw: "", type: "elective", typeRaw: "",
+    taskType: "", examType: "", language: "", suggestedWeeks: "",
+    theoryHours: "", practiceHours: "", scheduleRemark: "", scheduledHours: "",
+    grade: "", major: "", majorOrg: "", adminClass: "", teacherDept: "", title: "",
+    enrollmentLimit: "", enrolled: "", source: "current", manual: true
   });
+  err.textContent = "";
+  MANUAL_REQUIRED_FIELDS.forEach(([id]) => { document.getElementById(id).value = ""; });
+  refreshAfterCourseChange();
+  const courseBox = document.getElementById("courseList");
+  courseBox.scrollTop = courseBox.scrollHeight;
+  setStatus(`已手动补录「${name}（新增）」，当前共 ${courses.length} 门课程。可点击「生成预排课表」检查是否与已有教师授课冲突。`, "info");
 }
 
-function optionScore(option) {
-  const cells = expandOption(option);
-  const sumPeriods = cells.reduce((s, k) => s + Number(k.split("-")[1]), 0);
-  return cells.length * 100 + sumPeriods;  // 优先占格少、时段靠前，课表更紧凑
+function removeCourse(id) {
+  courses = courses.filter(c => c.id !== id);
+  refreshAfterCourseChange();
+  setStatus(`已删除课程，当前共 ${courses.length} 门。`, "info");
+}
+
+/* ========== 教师授课冲突检测与生成课表 ========== */
+function teacherConflictMessage(p) {
+  return `课程编码：${p.a.code}；课程名称：${p.a.name}与课程编码：${p.b.code}；课程名称：${p.b.name}两节课相冲突，无法生成课表`;
+}
+
+/*
+ * 冲突判定：同一周、同一时间段（同一天且节次重叠）、同一教师出现两门及以上不同课程。
+ * 不同课程编号但不同教师在同一时间段同时上课属于允许情形，会在课表中全部显示。
+ */
+function findTeacherConflicts(schedule) {
+  const pairs = new Map();
+  for (let w = 1; w <= TOTAL_WEEKS; w++) {
+    const weekMap = schedule.get(w);
+    if (!weekMap) continue;
+    weekMap.forEach((list, key) => {
+      const byTeacher = new Map();
+      list.forEach(v => {
+        const tk = normalizeTeacherName(v.teacher);
+        if (!tk) return;
+        if (!byTeacher.has(tk)) byTeacher.set(tk, new Map());
+        const byCourse = byTeacher.get(tk);
+        if (!byCourse.has(v.courseId)) byCourse.set(v.courseId, v);
+      });
+      byTeacher.forEach(byCourse => {
+        const arr = [...byCourse.values()];
+        if (arr.length < 2) return;
+        for (let i = 0; i < arr.length; i++) {
+          for (let j = i + 1; j < arr.length; j++) {
+            const a = arr[i], b = arr[j];
+            const pk = [a.courseId, b.courseId].sort().join("||");
+            if (!pairs.has(pk)) pairs.set(pk, { a, b, weeks: new Set(), cells: new Set() });
+            const p = pairs.get(pk);
+            p.weeks.add(w);
+            p.cells.add(w + "@" + key);
+          }
+        }
+      });
+    });
+  }
+  return [...pairs.values()].map(p => ({ a: p.a, b: p.b, weeks: [...p.weeks].sort((x, y) => x - y), cells: [...p.cells] }));
 }
 
 function runSchedule() {
   if (!courses.length) {
-    setStatus("请先上传课程数据，或点击「载入示例数据」体验完整流程。", "error");
+    setStatus("请先导入教务教学任务。", "error");
     return;
   }
-
-  const excluded = getExcludedKeys();
-  const occupied = new Map();   // cellKey -> { name, fixed }
-  const conflicts = [];
-
-  // 1. 固定时段必修课先占位
-  courses.filter(c => c.fixed).forEach(c => {
-    expandOption(c.options[0]).forEach(k => {
-      if (occupied.has(k)) conflicts.push(`${DAYS[+k.split("-")[0]]}第${k.split("-")[1]}节「${c.name}」与其他固定必修课重叠`);
-      else occupied.set(k, { name: c.name, fixed: true });
-    });
-  });
+  const schedule = buildWeekSchedule(courses);
+  const conflicts = findTeacherConflicts(schedule);
   if (conflicts.length) {
-    setStatus("课程数据本身存在时间冲突：" + conflicts.join("；") + "。请先修改 CSV。", "error");
-    renderResult(occupied, new Map());
+    /* 存在同一教师同一周同一时间段的多门课程：不生成课表，仅给出冲突提示 */
+    lastWeekSchedule = new Map();
+    lastGenerated = false;
+    lastConflictPairs = conflicts;
+    document.getElementById("teacherStatsTable").innerHTML = "";
+    setStatus(conflicts.map(teacherConflictMessage).join("\n"), "error");
+    refreshView();
     return;
   }
-
-  // 2. 待安排：所有非固定必修课 + 用户勾选的选修课
-  const selected = selectedElectiveIds();
-  const pending = courses.filter(c => !c.fixed && (c.type === "required" || selected.has(c.id)));
-  const eleTotal = courses.filter(c => c.type === "elective").length;
-  const selectNote = document.getElementById("selectError");
-  selectNote.textContent = eleTotal > 0 && selected.size === 0 ? "提示：你未勾选任何选修课，本次仅安排必修课。" : "";
-
-  const assignment = new Map();  // course.id -> { option, cells }
-
-  // 3. 回溯搜索：每次挑可行方案最少的课程，逐个尝试
-  function dfs(remaining) {
-    if (!remaining.length) return true;
-    let best = null, bestOpts = null;
-    for (const c of remaining) {
-      const opts = feasibleOptions(c, excluded, occupied);
-      if (!opts.length) return false;
-      if (!bestOpts || opts.length < bestOpts.length) { best = c; bestOpts = opts; }
-    }
-    bestOpts.sort((a, b) => optionScore(a) - optionScore(b));
-    const rest = remaining.filter(c => c !== best);
-    for (const opt of bestOpts) {
-      const cells = expandOption(opt);
-      cells.forEach(k => occupied.set(k, { name: best.name, fixed: false }));
-      assignment.set(best.id, { option: opt, cells });
-      if (dfs(rest)) return true;
-      cells.forEach(k => occupied.delete(k));
-      assignment.delete(best.id);
-    }
-    return false;
-  }
-
-  const success = dfs(pending);
-  if (success) {
-    const chosen = pending.filter(c => c.options.length > 1).length;
-    setStatus(`排课成功！共安排 ${courses.filter(c => c.fixed).length + pending.length} 门课程，无时间冲突。${chosen ? `其中 ${chosen} 门课程由系统自动选择了不冲突的时段。` : ""}`, "success");
-    renderResult(occupied, assignment, "success");
-  } else {
-    // 找出在当前限制下完全无可用时段的课程，给出可操作的提示
-    const base = new Map();
-    courses.filter(c => c.fixed).forEach(c => expandOption(c.options[0])
-      .forEach(k => base.set(k, { name: c.name, fixed: true })));
-    const blocked = pending.filter(c => feasibleOptions(c, excluded, base).length === 0);
-    let msg = "无法生成无冲突课表。";
-    if (blocked.length) msg += `以下课程在当前限制下没有任何可用时段：${blocked.map(c => c.name).join("、")}。可尝试取消部分打叉限制或减少选修课。`;
-    else msg += "课程之间的可选时段互相冲突，可尝试少选几门选修课或放宽限制。";
-    setStatus(msg, "error");
-    renderResult(occupied, new Map());
-  }
+  lastWeekSchedule = schedule;
+  lastGenerated = true;
+  lastConflictPairs = [];
+  const scheduled = courses.filter(c => (c.meetings || []).length > 0).length;
+  setStatus(`预排课表已生成：共安排 ${scheduled} 门课程，未发现同一教师在同一周同一时间段的多节授课冲突。当前显示第 ${selectedWeek} 周，可在上方切换周次查看。`, "success");
+  renderTeacherStats(computeTeacherStats());
+  refreshView();
 }
 
-/* ========== 排课结果渲染 ========== */
-function renderResult(occupied, assignment) {
-  const grid = document.getElementById("resultGrid");
-  buildScheduleTable(grid, { clickable: false });
-  const excluded = getExcludedKeys();
-
-  // 结果表里也标出被排除的格子
-  excluded.forEach(k => {
-    const [d, p] = k.split("-").map(Number);
-    const td = grid.querySelector(`td[data-day="${d}"][data-period="${p}"]`);
-    if (td && !occupied.has(k)) { td.classList.add("excluded-mark"); td.textContent = "✕"; }
+/* ========== 教师课时工作量统计 ========== */
+function computeTeacherStats() {
+  const stats = new Map();
+  courses.forEach(c => {
+    const key = teacherKeyOf(c);
+    if (!key) return;
+    if (!stats.has(key)) stats.set(key, { key, label: teacherLabelOf(c), actual: 0, count: 0 });
+    const s = stats.get(key);
+    s.count++;
+    s.actual += weeklyPeriodsOfCourse(c);
   });
+  stats.forEach(s => {
+    s.ref = teacherMinRef.get(s.key) ?? null;
+    s.below = s.ref != null && s.actual < s.ref ? s.ref - s.actual : 0;
+  });
+  return stats;
+}
 
-  const names = [...new Set([...occupied.values()].map(v => v.name))];
-  const colorMap = new Map(names.map((n, i) => [n, PALETTE[i % PALETTE.length]]));
+function renderTeacherStats(stats) {
+  const box = document.getElementById("teacherStatsTable");
+  if (!stats || !stats.size) { box.innerHTML = '<p class="hint">暂无教师课时数据。</p>'; return; }
+  const arr = [...stats.values()].sort((a, b) => b.actual - a.actual);
+  const total = arr.reduce((s, x) => s + x.actual, 0);
+  const rows = arr.map(s => `
+    <tr>
+      <td>${escapeHtml(s.label)}</td>
+      <td>${s.count}</td>
+      <td><strong>${s.actual}</strong></td>
+      <td>${s.ref == null ? "—" : s.ref}</td>
+      <td>${s.below ? `<span class="badge-bad">低于参考 ${s.below} 节</span>` : (s.ref == null ? "—" : '<span class="badge-ok">不低于参考</span>')}</td>
+    </tr>`).join("");
+  box.innerHTML = `<p class="stats-note">共 ${arr.length} 位教师，已排周课时合计 ${total} 节（按每位教师每周实际授课节次统计）。参考值仅用于内部核对，不强制校验、不对外展示给老师。</p>
+    <table><thead><tr><th>教师（工号）</th><th>课程数</th><th>已排周课时</th><th>最低参考值</th><th>内部核对</th></tr></thead>
+    <tbody>${rows}</tbody></table>`;
+}
 
-  occupied.forEach((v, k) => {
-    const [d, p] = k.split("-").map(Number);
+/* ========== 课表视图：教师 / 上课行政班 / 全部课程（按周次） ========== */
+function viewItems() {
+  if (viewState.mode === "class") {
+    const set = new Map();
+    courses.forEach(c => {
+      adminClassesOf(c.adminClass).forEach(name => {
+        if (!set.has(name)) set.set(name, { key: name, label: name });
+      });
+    });
+    return [...set.values()];
+  }
+  const set = new Map();
+  courses.forEach(c => {
+    const k = teacherKeyOf(c);
+    if (k && !set.has(k)) set.set(k, { key: k, label: teacherLabelOf(c) });
+  });
+  return [...set.values()];
+}
+
+function entryMatchesSelection(v) {
+  if (!viewState.selection.size) return true;   // 未选择 = 全部
+  if (viewState.mode === "class") {
+    /* 所选上课行政班只要出现在该课程的“上课行政班”字段中（多个班级用分隔符并列）即匹配 */
+    return adminClassesOf(v.adminClass).some(name => viewState.selection.has(name));
+  }
+  if (viewState.mode === "all") return true;
+  return viewState.selection.has(teacherKeyOf(v));
+}
+
+function renderViewChips() {
+  const box = document.getElementById("viewChips");
+  if (viewState.mode === "all") { box.innerHTML = '<p class="chip-empty">全部课程模式：展示课表中所有课程，无需筛选。</p>'; return; }
+  const items = viewItems().filter(t => {
+    if (!viewState.search) return true;
+    const q = viewState.search.toLowerCase();
+    return t.label.toLowerCase().includes(q) || t.key.toLowerCase().includes(q);
+  });
+  if (!items.length) {
+    if (viewState.mode === "class") {
+      box.innerHTML = viewState.search
+        ? '<p class="chip-empty">没有匹配的上课行政班。可清空搜索词后重试。</p>'
+        : '<p class="chip-empty">暂无上课行政班数据，请确认导入表的「上课行政班」列已填写。</p>';
+    } else {
+      box.innerHTML = viewState.search
+        ? '<p class="chip-empty">没有匹配的教师。可清空搜索词后重试。</p>'
+        : '<p class="chip-empty">暂无教师数据，导入课程后自动生成筛选项。</p>';
+    }
+    return;
+  }
+  box.innerHTML = items.map(t => {
+    const parts = t.label.match(/^(.*?)（([^）]*)）$/);
+    const main = parts ? parts[1] : t.label;
+    const sub = parts ? parts[2] : "";
+    return `<label class="chip ${viewState.selection.has(t.key) ? "active" : ""}">
+      <input type="checkbox" data-chip="${escapeHtml(t.key)}" ${viewState.selection.has(t.key) ? "checked" : ""}>
+      ${escapeHtml(main)}${sub ? `<span class="chip-id">${escapeHtml(sub)}</span>` : ""}
+    </label>`;
+  }).join("");
+}
+
+function refreshView() {
+  renderViewChips();
+  const grid = document.getElementById("viewGrid");
+  buildScheduleTable(grid, { clickable: false });
+  grid.classList.add("view-sched");
+  const weekMap = lastWeekSchedule.get(selectedWeek) || new Map();
+  const shown = [];
+  let weekTotal = 0;
+  weekMap.forEach((allList, key) => {
+    weekTotal += allList.length;
+    const filtered = allList.filter(entryMatchesSelection);
+    if (!filtered.length) return;
+    const [d, p] = key.split("-").map(Number);
     const td = grid.querySelector(`td[data-day="${d}"][data-period="${p}"]`);
     if (!td) return;
     td.classList.add("filled");
-    if (v.fixed) td.classList.add("fixed-cell");
-    td.style.backgroundColor = colorMap.get(v.name);
-    td.textContent = v.name;
-    td.title = `${v.name} · ${DAYS[d]}第${p}节${v.fixed ? "（固定必修课）" : ""}`;
+    td.innerHTML = renderEntriesHtml(filtered);
+    td.title = filtered.map(v => `${v.code} ${v.name}｜${v.teacher}｜${v.teachingClass}｜${v.dateTimePlace}`).join("\n");
+    filtered.forEach(v => shown.push(v));
   });
 
-  // 明细表
-  const rows = [];
-  courses.forEach(c => {
-    if (c.fixed) {
-      rows.push(`<tr><td>${escapeHtml(c.name)}</td><td>必修（固定）</td><td>${describeOption(c.options[0])}</td></tr>`);
-    } else if (assignment.has(c.id)) {
-      const a = assignment.get(c.id);
-      const extra = c.options.length > 1 ? `（从 ${c.options.length} 个候选中选择）` : "";
-      rows.push(`<tr><td>${escapeHtml(c.name)}</td><td>${c.type === "required" ? "必修" : "选修"}</td><td>${describeOption(a.option)}${extra}</td></tr>`);
+  const info = document.getElementById("viewWeekInfo");
+  if (info) {
+    if (lastConflictPairs.length) info.textContent = `第 ${selectedWeek} 周 · 存在教师授课冲突，未生成课表`;
+    else if (lastGenerated) info.textContent = `第 ${selectedWeek} 周 · 共 ${weekTotal} 节课程`;
+    else info.textContent = `第 ${selectedWeek} 周 · 尚未生成课表`;
+  }
+
+  // 视图标题（不含任何参考值，可直接截图发给老师）
+  const head = document.getElementById("viewHead");
+  const sel = viewState.selection;
+  const allSelected = viewState.mode !== "all" && sel.size > 0 && viewItems().every(t => sel.has(t.key));
+  let title, sub;
+  if (viewState.mode === "all" || allSelected || !sel.size) {
+    title = `第${selectedWeek}周 · 全部课程课表`;
+    sub = allSelected ? "已全部勾选，展示全部课程" : "未做筛选，展示全部课程";
+  } else if (viewState.mode === "class") {
+    title = `第${selectedWeek}周 · ${[...sel].join("、")} · 上课行政班课表`;
+    sub = "按上课行政班查看（导入表「上课行政班」包含所选班级的课程）";
+  } else {
+    const labels = viewItems().filter(t => sel.has(t.key)).map(t => t.label);
+    title = `第${selectedWeek}周 · ${labels[0] || "教师"}${labels.length > 1 ? ` 等 ${labels.length} 位` : ""} · 个人课表`;
+    sub = "只展示该教师的课程，可截图发给任课老师核对时间安排";
+  }
+  head.innerHTML = `<h3>${escapeHtml(title)}</h3><span class="view-sub">${escapeHtml(sub)} · 当前周已排 ${shown.length} 节 · 常规 1-${TOTAL_WEEKS} 周</span>`;
+
+  // 当前周课程明细（不对外展示参考值）
+  const uniq = new Map();
+  shown.forEach(v => { if (!uniq.has(v.courseId)) uniq.set(v.courseId, v); });
+  const rows = [...uniq.values()].map(v => {
+    const c = courses.find(x => x.id === v.courseId);
+    let text = v.dateTimePlace || "—";
+    if (c) {
+      const cur = c.meetings.filter(m => m.weeks.includes(selectedWeek)).map(m => m.raw);
+      if (cur.length) text = cur.join("\n");
     }
+    return `<tr><td>${escapeHtml(v.code || "—")}</td><td>${escapeHtml(displayNameOf(c || v))}</td><td>${escapeHtml(v.teacher || "—")}</td><td>${escapeHtml(v.teachingClass || "—")}</td><td>${escapeHtml(v.adminClass || "—")}</td><td class="pre-line">${escapeHtml(text)}</td><td>${escapeHtml(v.cultivationType || "—")}</td></tr>`;
   });
-  document.getElementById("summary").innerHTML = rows.length
-    ? `<table><thead><tr><th>课程</th><th>类型</th><th>安排时段</th></tr></thead><tbody>${rows.join("")}</tbody></table>`
-    : '<p class="hint">当前课表为空。</p>';
+  const summaryBox = document.getElementById("viewSummary");
+  if (rows.length) {
+    summaryBox.innerHTML = `<table><thead><tr><th>课程代码</th><th>课程名称</th><th>授课教师</th><th>教学班名称</th><th>上课行政班</th><th>日期时间地点人员</th><th>培养类型</th></tr></thead><tbody>${rows.join("")}</tbody></table>`;
+  } else if (lastConflictPairs.length) {
+    summaryBox.innerHTML = '<p class="hint">存在同一教师同一周同一时间段的多节授课冲突，未生成课表。请根据上方冲突提示调整课程后重试。</p>';
+  } else if (lastGenerated) {
+    summaryBox.innerHTML = `<p class="hint">第 ${selectedWeek} 周在当前筛选条件下暂无已排课程，可切换周次或筛选条件查看。</p>`;
+  } else {
+    summaryBox.innerHTML = '<p class="hint">当前筛选下暂无已排课程。请先点击「生成预排课表」。</p>';
+  }
 
-  // 图例
-  document.getElementById("legend").innerHTML = [...colorMap.entries()]
-    .map(([n, c]) => `<span class="legend-item"><span class="swatch" style="background:${c}"></span>${escapeHtml(n)}</span>`).join("")
-    + '<span class="legend-item"><span class="swatch" style="background:#fff;border:2px solid #2f5d50"></span>固定必修课</span>'
-    + '<span class="legend-item"><span class="swatch" style="background:#f7f7f7"></span>✕ 已排除时段</span>';
+  // 教师授课冲突检测结果
+  const conflictTitle = '<h3 class="sub-title">教师授课冲突检测（同一教师 · 同一周 · 同一时间段）</h3>';
+  const conflictBox = document.getElementById("conflictBox");
+  if (lastConflictPairs.length) {
+    conflictBox.innerHTML = conflictTitle +
+      `<div class="conflict-list">${lastConflictPairs.map(p => `<div class="conflict-item">${escapeHtml(teacherConflictMessage(p))}</div>`).join("")}</div>` +
+      '<p class="hint" style="margin-top:8px;">上述教师在同一周同一时间段需要讲授多门课程，本次未生成课表。请调整相关课程的日期时间地点人员后重试。</p>';
+  } else if (lastGenerated) {
+    conflictBox.innerHTML = conflictTitle +
+      '<div class="conflict-list"><div class="conflict-item ok">未检测到同一教师在同一周同一时间段的授课冲突，课表已生成。不同课程编号的课程可在同一时间段同时展示。</div></div>';
+  } else {
+    conflictBox.innerHTML = conflictTitle +
+      '<p class="hint" style="margin-top:8px;">尚未生成课表。点击「生成预排课表」后将在此检测教师授课冲突。</p>';
+  }
+}
+
+/* ========== 导出基础表格 ========== */
+function csvCell(v) {
+  const s = String(v == null ? "" : v);
+  return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+}
+function exportCSV() {
+  if (!courses.length) { setStatus("当前没有可导出的课程数据。", "error"); return; }
+  const header = ["课程代码","课程名称","授课教师","教师工号","教学班代码","教学班名称","日期时间地点人员","培养类型","是否必修","课程性质","课程类别","开课部门","授课校区","学分","总学时","周数","周学时","上课行政班","数据来源"];
+  const rows = courses.map(c => [
+    c.code, c.name, c.teacher, c.teacherId, c.teachingClassCode, c.teachingClass, c.dateTimePlaceRaw, c.cultivationType,
+    c.requiredRaw, c.nature, c.category, c.department, c.campus, c.credits,
+    c.totalHours == null ? "" : c.totalHours, c.weekCount == null ? "" : c.weekCount,
+    c.weeklyHours == null ? "" : c.weeklyHours, c.adminClass,
+    c.manual ? "手动录入" : (c.source === "history" ? "历史参考" : "教务导入")
+  ]);
+  const csv = "\uFEFF" + [header, ...rows].map(r => r.map(csvCell).join(",")).join("\r\n");
+  const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "排课基础表格_" + new Date().toISOString().slice(0, 10) + ".csv";
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  setStatus(`已导出基础表格（${rows.length} 行），可交给外部大模型工具做格式转换。`, "info");
 }
 
 /* ========== 初始化与事件绑定 ========== */
 document.addEventListener("DOMContentLoaded", () => {
-  buildScheduleTable(document.getElementById("exclusionGrid"), { clickable: true });
-  buildScheduleTable(document.getElementById("resultGrid"), { clickable: false });
-  renderSelector();
+  populateWeekSelectors();
+  paintAdjustmentGrid();
+  renderTeacherReq();
+  renderCourseList();
 
-  document.querySelectorAll("[data-quick]").forEach(btn => {
-    btn.addEventListener("click", () => handleQuick(btn.dataset.quick));
-  });
+  document.getElementById("adjustWeek").addEventListener("change", e => setSelectedWeek(e.target.value));
+  document.getElementById("viewWeek").addEventListener("change", e => setSelectedWeek(e.target.value));
+  document.getElementById("clearExclusionsBtn").addEventListener("click", clearExclusions);
   document.getElementById("scheduleBtn").addEventListener("click", runSchedule);
-  document.getElementById("exampleBtn").addEventListener("click", () => loadCoursesFromCSV(SAMPLE_CSV, "示例数据"));
-  document.getElementById("fileInput").addEventListener("change", e => {
-    if (e.target.files[0]) handleFile(e.target.files[0]);
+  document.getElementById("exportBtn").addEventListener("click", exportCSV);
+  document.getElementById("fileInput").addEventListener("change", e => { if (e.target.files[0]) handleFile(e.target.files[0]); });
+  document.getElementById("teacherReqList").addEventListener("input", e => {
+    if (!e.target.classList.contains("teacher-req-input")) return;
+    const key = e.target.dataset.teacher;
+    const v = parseInt(e.target.value, 10);
+    if (Number.isFinite(v) && v > 0) teacherMinRef.set(key, v);
+    else teacherMinRef.delete(key);
+    if (lastGenerated && !lastConflictPairs.length) renderTeacherStats(computeTeacherStats());
   });
-  document.getElementById("selectorWrap").addEventListener("change", () => {
-    document.getElementById("selectError").textContent = "";
+  document.getElementById("addCourseBtn").addEventListener("click", addManualCourse);
+  document.getElementById("courseList").addEventListener("click", e => {
+    const id = e.target.dataset && e.target.dataset.del;
+    if (id) removeCourse(id);
+  });
+  document.getElementById("clearManualBtn").addEventListener("click", () => {
+    courses = courses.filter(c => !c.manual);
+    refreshAfterCourseChange();
+    setStatus(`已清除手动录入课程，当前共 ${courses.length} 门。`, "info");
+  });
+  document.getElementById("clearHistoryBtn").addEventListener("click", () => {
+    courses = courses.filter(c => c.source !== "history");
+    refreshAfterCourseChange();
+    setStatus(`已清除历史参考数据，当前共 ${courses.length} 门。`, "info");
   });
 
-  setStatus("尚未载入课程数据。请上传 CSV，或点击「载入示例数据」体验完整流程。", "info");
+  /* 课表视图 */
+  document.getElementById("viewTabs").addEventListener("click", e => {
+    const btn = e.target.closest(".view-tab");
+    if (!btn) return;
+    viewState.mode = btn.dataset.view;
+    viewState.selection.clear();
+    document.querySelectorAll(".view-tab").forEach(b => b.classList.toggle("active", b === btn));
+    document.getElementById("viewSearch").placeholder = viewState.mode === "class"
+      ? "搜索上课行政班名称" : viewState.mode === "teacher" ? "搜索教师姓名 / 工号" : "全部课程模式无需搜索";
+    refreshView();
+  });
+  document.getElementById("viewSearch").addEventListener("input", e => {
+    viewState.search = e.target.value.trim();
+    renderViewChips();
+  });
+  document.getElementById("viewChips").addEventListener("change", e => {
+    const key = e.target.dataset && e.target.dataset.chip;
+    if (!key) return;
+    if (e.target.checked) viewState.selection.add(key);
+    else viewState.selection.delete(key);
+    refreshView();
+  });
+  document.getElementById("viewSelectAll").addEventListener("click", () => {
+    const items = viewItems().filter(t => {
+      if (!viewState.search) return true;
+      const q = viewState.search.toLowerCase();
+      return t.label.toLowerCase().includes(q) || t.key.toLowerCase().includes(q);
+    });
+    items.forEach(t => viewState.selection.add(t.key));
+    refreshView();
+  });
+  document.getElementById("viewClear").addEventListener("click", () => {
+    viewState.selection.clear();
+    viewState.search = "";
+    document.getElementById("viewSearch").value = "";
+    refreshView();
+  });
+  document.getElementById("printViewBtn").addEventListener("click", () => window.print());
 
-  /* 选择文件后显示文件名，保持自定义按钮的完整视觉反馈 */
+  setStatus("尚未导入数据。请上传教务教学任务 Excel（.xls / .xlsx）或 CSV。", "info");
+  refreshView();
+
+  /* 选择文件后显示文件名 */
   const fileInput = document.getElementById("fileInput");
   const fileName = document.getElementById("fileName");
   fileInput.addEventListener("change", () => {
@@ -1685,22 +2411,18 @@ document.addEventListener("DOMContentLoaded", () => {
     fileName.classList.toggle("has-file", !!f);
   });
 
-  /* 导航高亮：滚动时自动标记当前所在步骤 */
+  /* 导航高亮 */
   const navLinks = Array.from(document.querySelectorAll(".nav-links a"));
-  const spySections = navLinks
-    .map(a => document.querySelector(a.getAttribute("href")))
-    .filter(Boolean);
+  const spySections = navLinks.map(a => document.querySelector(a.getAttribute("href"))).filter(Boolean);
   if (spySections.length) {
     let ticking = false;
     const syncNav = () => {
       const line = 150;
       let active = spySections[0];
-      spySections.forEach(section => {
-        if (section.getBoundingClientRect().top <= line) active = section;
-      });
-      navLinks.forEach(a => {
-        a.classList.toggle("active", a.getAttribute("href") === "#" + active.id);
-      });
+      const atBottom = window.scrollY > 0 && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+      if (atBottom) active = spySections[spySections.length - 1];
+      else spySections.forEach(section => { if (section.getBoundingClientRect().top <= line) active = section; });
+      navLinks.forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + active.id));
       ticking = false;
     };
     window.addEventListener("scroll", () => {
@@ -1716,6 +2438,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const hero = document.querySelector(".hero");
   const orb = hero ? hero.querySelector(".hero-orb") : null;
   if (!hero || !orb) return;
+  if (typeof window.matchMedia !== "function") return;
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   if (window.matchMedia("(hover: none), (pointer: coarse)").matches) return;
 
